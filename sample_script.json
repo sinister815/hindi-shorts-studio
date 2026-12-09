@@ -1,0 +1,87 @@
+{
+  "title": "गरीब किसान और सोने का सिक्का 🥺❤️ #shorts #hindistory",
+  "description": "एक गरीब किसान की ईमानदारी ने बदल दी उसकी ज़िंदगी। #hindikahaniya #moralstory #shorts",
+  "tags": [
+    "hindi story",
+    "garib kisan",
+    "moral story",
+    "indian shorts"
+  ],
+  "format": "village_moral_3d",
+  "character_bible": "3D Pixar-style Indian village farmer named Mohan, age 35, warm brown skin, short black hair, neat mustache, wearing a faded light-brown cotton kurta and white dhoti",
+  "bgm_mood": "sad_flute.mp3",
+  "scenes": [
+    {
+      "scene_id": 1,
+      "speaker": "narrator",
+      "hindi_text": "जब गरीब किसान मोहन ने खेत में यह चमकती चीज़ देखी, उसके होश उड़ गए!",
+      "shot_type": "closeup",
+      "camera_motion": "zoom_in",
+      "image_prompt": "Shocked Indian farmer Mohan kneeling in muddy farmland staring down at a glowing ancient gold coin half-buried in soil, golden sunrise"
+    },
+    {
+      "scene_id": 2,
+      "speaker": "man",
+      "hindi_text": "अरे बाप रे! यह तो असली सोने का सिक्का है, पर यहाँ आया कैसे?",
+      "shot_type": "medium",
+      "camera_motion": "pan_right",
+      "image_prompt": "Farmer Mohan holding up a shiny gold coin in his dusty hands looking amazed in a lush green Indian village field"
+    },
+    {
+      "scene_id": 3,
+      "speaker": "narrator",
+      "hindi_text": "मोहन के घर में उस दिन खाने के लिए एक दाना भी नहीं था।",
+      "shot_type": "wide",
+      "camera_motion": "zoom_out",
+      "image_prompt": "Simple Indian village mud house interior, empty brass kitchen vessels, warm dim evening sunlight"
+    },
+    {
+      "scene_id": 4,
+      "speaker": "woman",
+      "hindi_text": "सुनिए, इस सिक्के से हम महीने भर का राशन ला सकते हैं!",
+      "shot_type": "medium",
+      "camera_motion": "zoom_in",
+      "image_prompt": "Mohan's kind Indian wife in a simple yellow cotton saree speaking hopefully to Mohan inside their village courtyard"
+    },
+    {
+      "scene_id": 5,
+      "speaker": "man",
+      "hindi_text": "नहीं राधा, पराए धन पर हमारा कोई हक़ नहीं। मैं इसे सरपंच को देकर आता हूँ।",
+      "shot_type": "closeup",
+      "camera_motion": "pan_left",
+      "image_prompt": "Farmer Mohan looking determined and honest, gently shaking his head while holding the gold coin"
+    },
+    {
+      "scene_id": 6,
+      "speaker": "narrator",
+      "hindi_text": "मोहन सीधा गाँव के सरपंच के पास पहुँचा और सिक्का उन्हें सौंप दिया।",
+      "shot_type": "wide",
+      "camera_motion": "zoom_in",
+      "image_prompt": "Indian village panchayat under a big banyan tree, Mohan respectfully handing the gold coin to an elderly village sarpanch in white kurta and turban"
+    },
+    {
+      "scene_id": 7,
+      "speaker": "elder",
+      "hindi_text": "शाबाश मोहन! यह सिक्का मेरा ही था, मैंने जान-बूझकर तुम्हारी ईमानदारी परखी थी।",
+      "shot_type": "closeup",
+      "camera_motion": "zoom_out",
+      "image_prompt": "Elderly village sarpanch smiling proudly with tears of joy, placing a blessing hand on Mohan's shoulder"
+    },
+    {
+      "scene_id": 8,
+      "speaker": "narrator",
+      "hindi_text": "सरपंच ने खुश होकर मोहन को अपनी ज़मीन का मुख्य देखभाल करने वाला बना दिया।",
+      "shot_type": "medium",
+      "camera_motion": "pan_right",
+      "image_prompt": "Happy farmer Mohan and his wife smiling brightly together in front of a thriving golden wheat field at sunset"
+    },
+    {
+      "scene_id": 9,
+      "speaker": "narrator",
+      "hindi_text": "ईमानदारी कभी बेकार नहीं जाती। अगर आप मोहन की जगह होते तो क्या करते? कमेंट में बताएं!",
+      "shot_type": "closeup",
+      "camera_motion": "zoom_in",
+      "image_prompt": "Heartwarming close-up of Mohan smiling peacefully with folded hands namaste in warm golden sunlight"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+client_secret*.json
+client_secrets.json
+token.json
+
+# Generated Media & Outputs
+output/
+*.mp4
+*.mp3
+*.wav
+!assets/bgm/*.mp3
+
+# Python & IDE
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

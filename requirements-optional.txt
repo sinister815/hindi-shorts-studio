@@ -1,0 +1,6 @@
+# Optional: Only needed if you enable USE_PARALLAX=true or USE_HF_HOOK=true locally
+rembg>=2.0.57
+onnxruntime>=1.18.0
+opencv-python-headless>=4.10.0
+gradio_client>=1.5.0
+huggingface_hub>=0.26.0

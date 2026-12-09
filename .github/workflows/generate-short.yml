@@ -1,0 +1,124 @@
+name: Auto-Generate & Publish Hindi Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      format:
+        description: "Story format (leave 'auto' to follow topics.json queue)"
+        required: true
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - village_moral_3d
+          - family_drama_2d
+          - desi_horror_3d
+          - mythology_epic
+          - desi_comedy_2d
+      topic:
+        description: "Custom story topic (optional - leave blank to use topics.json queue)"
+        required: false
+        default: ""
+        type: string
+      youtube_privacy:
+        description: "YouTube upload privacy (if YouTube secrets are configured)"
+        required: true
+        default: "private"
+        type: choice
+        options:
+          - private
+          - unlisted
+          - public
+      skip_uploads:
+        description: "Skip R2 / YouTube / Notification uploads (Artifact only)"
+        required: true
+        default: false
+        type: boolean
+
+  # Runs twice daily at 10:00 AM IST (04:30 UTC) and 6:00 PM IST (12:30 UTC)
+  schedule:
+    - cron: "30 4,12 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  generate-hindi-short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download Devanagari font
+        run: python setup_assets.py
+
+      - name: Run Hindi Shorts Pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: "gemini-3.5-flash-lite"
+          GEMINI_TTS_MODEL: "gemini-3.8-flash-tts"
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_IMAGE_MODEL: "@cf/black-forest-labs/flux-1-schnell"
+          USE_NVENC: "false"
+          USE_PARALLAX: "false"
+          USE_HF_HOOK: "false"
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET_NAME: ${{ secrets.R2_BUCKET_NAME || 'hindi-shorts' }}
+          R2_PUBLIC_URL: ${{ secrets.R2_PUBLIC_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY: ${{ github.event.inputs.youtube_privacy || 'private' }}
+        run: |
+          ARGS="--auto-topic"
+          if [ -n "${{ github.event.inputs.topic }}" ]; then
+            ARGS="--topic \"${{ github.event.inputs.topic }}\""
+          fi
+          if [ "${{ github.event.inputs.format }}" != "" ] && [ "${{ github.event.inputs.format }}" != "auto" ]; then
+            ARGS="$ARGS --format ${{ github.event.inputs.format }}"
+          fi
+          if [ "${{ github.event.inputs.skip_uploads }}" == "true" ]; then
+            ARGS="$ARGS --no-upload"
+          fi
+          eval python generate.py $ARGS
+
+      - name: Commit updated topics.json queue back to repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add topics.json
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: mark generated topic completed [skip ci]"
+            git push
+          fi
+
+      - name: Upload rendered Short artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hindi-short-${{ github.run_number }}
+          path: |
+            output/run_*/final_short.mp4
+            output/run_*/script.json
+          retention-days: 7
