@@ -1,14 +1,23 @@
 """
 Generates structured Hindi Shorts story scripts using the free Gemini API.
-Includes locked character bible for visual consistency across scenes.
+Includes locked character bible for visual consistency and automatic
+multi-model rotation + retry backoff on 503/429 server spikes.
 """
 
 import json
 import os
 import re
+import time
 from google import genai
 from google.genai import types
 from config.formats import FORMATS
+
+SCRIPT_MODEL_POOL = [
+    "gemini-3.5-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-3-flash-preview",
+]
 
 
 def generate_story_script(topic: str, format_key: str, num_scenes: int = 10) -> dict:
@@ -17,7 +26,8 @@ def generate_story_script(topic: str, format_key: str, num_scenes: int = 10) -> 
         raise ValueError("GEMINI_API_KEY is missing in .env / GitHub Secrets.")
 
     fmt = FORMATS.get(format_key, FORMATS["village_moral_3d"])
-    model_name = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    preferred_model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+    model_pool = [preferred_model] + [m for m in SCRIPT_MODEL_POOL if m != preferred_model]
 
     client = genai.Client(api_key=api_key)
 
@@ -60,19 +70,36 @@ Return ONLY valid JSON matching this exact schema:
 }}
 """
 
-    response = client.models.generate_content(
-        model=model_name,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            temperature=0.8,
-        ),
-    )
+    last_err = None
+    total_attempts = len(model_pool) * 2
 
-    raw_text = response.text.strip()
-    raw_text = re.sub(r"^```(?:json)?\s*", "", raw_text)
-    raw_text = re.sub(r"\s*```$", "", raw_text)
+    for attempt in range(total_attempts):
+        active_model = model_pool[attempt % len(model_pool)]
+        try:
+            response = client.models.generate_content(
+                model=active_model,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    temperature=0.8,
+                ),
+            )
+            raw_text = response.text.strip()
+            raw_text = re.sub(r"^```(?:json)?\s*", "", raw_text)
+            raw_text = re.sub(r"\s*```$", "", raw_text)
 
-    data = json.loads(raw_text)
-    data["format"] = format_key
-    return data
+            data = json.loads(raw_text)
+            data["format"] = format_key
+            return data
+
+        except Exception as e:
+            last_err = e
+            next_model = model_pool[(attempt + 1) % len(model_pool)]
+            wait_sec = 3 if attempt < len(model_pool) else 10
+            print(
+                f"  [SCRIPT] {active_model} unavailable ({type(e).__name__}). "
+                f"Rotating to {next_model} in {wait_sec}s..."
+            )
+            time.sleep(wait_sec)
+
+    raise RuntimeError(f"All Gemini script models failed after {total_attempts} attempts: {last_err}")
