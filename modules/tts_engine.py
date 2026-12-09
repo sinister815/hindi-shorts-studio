@@ -1,8 +1,9 @@
 """
 Multi-voice Hindi Audio & Synced Devanagari ASS Subtitle Generator.
-- Rotates immediately across all 3 Gemini TTS models on 429 rate/daily limits.
-- Automatically falls back to clean Devanagari edge-tts (0Hz pitch) if Gemini's
-  daily free-tier TTS quota is exhausted so video generation never blocks.
+- Tier 1: Rotates across all 3 Gemini TTS models on 429 rate/daily limits.
+- Tier 2: Falls back to clean Devanagari edge-tts with 4x retry + backoff
+          (prevents Azure/GitHub Actions close code 1006 disconnects).
+- Tier 3: Falls back to gTTS (hi-IN) if Microsoft blocks the runner IP.
 """
 
 import asyncio
@@ -77,9 +78,13 @@ def _save_audio_bytes(audio_bytes: bytes, out_wav: Path, out_mp3: Path) -> None:
     out_wav.unlink(missing_ok=True)
 
 
-async def _edge_tts_synthesize(text: str, speaker: str, out_mp3: Path) -> None:
+async def _edge_tts_once(text: str, voice: str, rate: str, pitch: str, out_mp3: Path) -> None:
     import edge_tts
+    communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
+    await communicate.save(str(out_mp3))
 
+
+def _edge_tts_with_retry(text: str, speaker: str, out_mp3: Path) -> bool:
     voice_map = {
         "narrator": ("hi-IN-MadhurNeural", "+3%", "+0Hz"),
         "man":      ("hi-IN-MadhurNeural", "+0%", "+0Hz"),
@@ -89,8 +94,35 @@ async def _edge_tts_synthesize(text: str, speaker: str, out_mp3: Path) -> None:
         "horror":   ("hi-IN-MadhurNeural", "-8%", "-6Hz"),
     }
     voice, rate, pitch = voice_map.get(speaker, voice_map["narrator"])
-    communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
-    await communicate.save(str(out_mp3))
+    alt_voice = "hi-IN-SwaraNeural" if voice == "hi-IN-MadhurNeural" else "hi-IN-MadhurNeural"
+
+    backoff_delays = [2, 4, 7, 10]
+    for attempt, delay in enumerate(backoff_delays, 1):
+        active_voice = voice if attempt <= 2 else alt_voice
+        try:
+            out_mp3.unlink(missing_ok=True)
+            asyncio.run(_edge_tts_once(text, active_voice, rate, pitch, out_mp3))
+            if out_mp3.exists() and out_mp3.stat().st_size > 1000:
+                return True
+        except Exception as e:
+            print(f"  [TTS Fallback] edge-tts attempt {attempt}/4 failed ({type(e).__name__}), retrying in {delay}s...")
+            time.sleep(delay)
+
+    return False
+
+
+def _gtts_fallback(text: str, out_mp3: Path) -> None:
+    from gtts import gTTS
+    raw_mp3 = out_mp3.with_suffix(".gtts.mp3")
+    tts = gTTS(text=text, lang="hi", tld="co.in", slow=False)
+    tts.save(str(raw_mp3))
+    subprocess.run(
+        ["ffmpeg", "-y", "-i", str(raw_mp3), "-ar", "24000", "-c:a", "libmp3lame", "-b:a", "192k", str(out_mp3)],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    raw_mp3.unlink(missing_ok=True)
 
 
 def _synthesize_scene(
@@ -104,7 +136,7 @@ def _synthesize_scene(
     gemini_exhausted: bool = False,
 ) -> bool:
     """
-    Returns True if Gemini TTS succeeded, False if it fell back to edge-tts.
+    Returns True if Gemini TTS succeeded, False if it fell back to edge-tts / gTTS.
     """
     profile_key = "horror" if (format_key == "desi_horror_3d" and speaker == "narrator") else speaker
     profile = GEMINI_VOICE_PROFILES.get(profile_key, GEMINI_VOICE_PROFILES["narrator"])
@@ -113,7 +145,6 @@ def _synthesize_scene(
         pool = [preferred_model] + [m for m in TTS_MODEL_POOL if m != preferred_model]
         use_sys_instruction = True
 
-        # Try each model in the pool once, plus one retry pass if needed
         for attempt in range(len(pool) * 2):
             active_model = pool[(scene_idx + attempt) % len(pool)]
             try:
@@ -147,7 +178,6 @@ def _synthesize_scene(
 
                 if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
                     next_model = pool[(scene_idx + attempt + 1) % len(pool)]
-                    # If we've tried every model in the pool once, wait briefly before 2nd pass
                     if attempt >= len(pool) - 1:
                         match = re.search(r"retry in (\d+(?:\.\d+)?)s", err_str)
                         wait_sec = min(float(match.group(1)) + 1.0, 15.0) if match else 10.0
@@ -159,11 +189,17 @@ def _synthesize_scene(
                     print(f"  [TTS] Error on {active_model} ({e}), rotating...")
                     time.sleep(2)
 
-    # Fallback: Clean Devanagari edge-tts when Gemini TTS daily quota is exhausted
+    # Tier 2: Clean Devanagari edge-tts with retry & backoff
     print(f"  [TTS Fallback] Using clean Devanagari edge-tts for Scene ({speaker})...")
-    asyncio.run(_edge_tts_synthesize(text, profile_key, out_mp3))
+    if _edge_tts_with_retry(text, profile_key, out_mp3):
+        time.sleep(1.2)  # Polite pacing so Azure runner IP is not throttled
+        return False
+
+    # Tier 3: Ultimate safety net via gTTS Hindi
+    print(f"  [TTS Fallback] edge-tts blocked on runner IP, switching to gTTS (hi-IN)...")
+    _gtts_fallback(text, out_mp3)
     if not out_mp3.exists() or out_mp3.stat().st_size == 0:
-        raise RuntimeError(f"Both Gemini TTS and edge-tts failed to generate {out_mp3}")
+        raise RuntimeError(f"All TTS engines failed to generate {out_mp3}")
     return False
 
 
@@ -209,7 +245,6 @@ def generate_audio_and_subtitles(script_data: dict, run_dir: Path) -> tuple[list
             if used_gemini:
                 time.sleep(1.5)
             else:
-                # Skip retrying Gemini on remaining scenes once daily quota is confirmed exhausted
                 gemini_exhausted = True
 
         duration = _probe_duration(mp3_path)
