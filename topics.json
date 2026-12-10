@@ -1,10 +1,6 @@
 {
   "pending": [
     {
-      "format": "village_moral_3d",
-      "topic": "Garib kisan ki imaandari aur sone ka thaila"
-    },
-    {
       "format": "family_drama_2d",
       "topic": "Bimar maa ke liye bete aur bahu ka tyag"
     },
@@ -41,5 +37,14 @@
       "topic": "Exam result ke din Indian ghar ka mahol"
     }
   ],
-  "completed": []
+  "completed": [
+    {
+      "completed_at": "2026-12-10T04:50:41.267611+00:00",
+      "format": "village_moral_3d",
+      "topic": "Garib kisan ki imaandari aur sone ka thaila",
+      "title": "गरीब किसान की ईमानदारी और सोने का थैला | Emotional Moral Story #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/nDNV_1LfHxE"
+    }
+  ]
 }
