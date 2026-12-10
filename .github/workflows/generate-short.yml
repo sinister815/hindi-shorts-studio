@@ -23,7 +23,7 @@ on:
       youtube_privacy:
         description: "YouTube upload privacy (if YouTube secrets are configured)"
         required: true
-        default: "private"
+        default: "public"
         type: choice
         options:
           - private
@@ -94,7 +94,7 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          YOUTUBE_PRIVACY: ${{ github.event.inputs.youtube_privacy || 'private' }}
+          YOUTUBE_PRIVACY: ${{ github.event.inputs.youtube_privacy || 'public' }}
         run: |
           ARGS="--auto-topic"
           if [ -n "${{ github.event.inputs.topic }}" ]; then
