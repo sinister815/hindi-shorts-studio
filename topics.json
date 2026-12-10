@@ -1,10 +1,6 @@
 {
   "pending": [
     {
-      "format": "family_drama_2d",
-      "topic": "Bimar maa ke liye bete aur bahu ka tyag"
-    },
-    {
       "format": "desi_horror_3d",
       "topic": "Raat 12 baje gaon ke purane bargad ke ped ka rahasya"
     },
@@ -45,6 +41,14 @@
       "title": "गरीब किसान की ईमानदारी और सोने का थैला | Emotional Moral Story #shorts",
       "r2_url": null,
       "youtube_url": "https://youtube.com/shorts/nDNV_1LfHxE"
+    },
+    {
+      "completed_at": "2026-12-10T20:02:11.857087+00:00",
+      "format": "family_drama_2d",
+      "topic": "Bimar maa ke liye bete aur bahu ka tyag",
+      "title": "बीमार माँ का ऐसा त्याग! देखकर रो पड़ेंगे #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/MsOXY3Pg9hY"
     }
   ]
 }
