@@ -1,10 +1,6 @@
 {
   "pending": [
     {
-      "format": "desi_horror_3d",
-      "topic": "Raat 12 baje gaon ke purane bargad ke ped ka rahasya"
-    },
-    {
       "format": "mythology_epic",
       "topic": "Mahabharat ka woh yoddha jise Krishna ne bhi pranam kiya"
     },
@@ -49,6 +45,14 @@
       "title": "बीमार माँ का ऐसा त्याग! देखकर रो पड़ेंगे #shorts",
       "r2_url": null,
       "youtube_url": "https://youtube.com/shorts/MsOXY3Pg9hY"
+    },
+    {
+      "completed_at": "2026-12-11T21:15:35.515935+00:00",
+      "format": "desi_horror_3d",
+      "topic": "Raat 12 baje gaon ke purane bargad ke ped ka rahasya",
+      "title": "Raat 12 Baje Bargad Ka Rahasya #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/hloX86XiZWY"
     }
   ]
 }
