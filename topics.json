@@ -1,10 +1,6 @@
 {
   "pending": [
     {
-      "format": "mythology_epic",
-      "topic": "Mahabharat ka woh yoddha jise Krishna ne bhi pranam kiya"
-    },
-    {
       "format": "desi_comedy_2d",
       "topic": "Jab Indian Papa ne pehli baar smartphone chalaya"
     },
@@ -53,6 +49,14 @@
       "title": "Raat 12 Baje Bargad Ka Rahasya #shorts",
       "r2_url": null,
       "youtube_url": "https://youtube.com/shorts/hloX86XiZWY"
+    },
+    {
+      "completed_at": "2026-12-12T20:01:06.124463+00:00",
+      "format": "mythology_epic",
+      "topic": "Mahabharat ka woh yoddha jise Krishna ne bhi pranam kiya",
+      "title": "Mahabharat Ka Woh Yoddha Jise Krishna Ne Bhi Pranam Kiya #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/-Dyyvhv1k00"
     }
   ]
 }
