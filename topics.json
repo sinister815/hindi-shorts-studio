@@ -1,10 +1,6 @@
 {
   "pending": [
     {
-      "format": "desi_comedy_2d",
-      "topic": "Jab Indian Papa ne pehli baar smartphone chalaya"
-    },
-    {
       "format": "village_moral_3d",
       "topic": "Ekdum bhookhe fakir ko apni aakhiri roti dene wale bachche ka chamatkar"
     },
@@ -57,6 +53,14 @@
       "title": "Mahabharat Ka Woh Yoddha Jise Krishna Ne Bhi Pranam Kiya #shorts",
       "r2_url": null,
       "youtube_url": "https://youtube.com/shorts/-Dyyvhv1k00"
+    },
+    {
+      "completed_at": "2026-12-13T19:25:03.870125+00:00",
+      "format": "desi_comedy_2d",
+      "topic": "Jab Indian Papa ne pehli baar smartphone chalaya",
+      "title": "Jab Indian Papa Ne Chalaya Pehla Smartphone #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/8hfA2AqafXY"
     }
   ]
 }
