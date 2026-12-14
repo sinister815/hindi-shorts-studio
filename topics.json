@@ -1,10 +1,6 @@
 {
   "pending": [
     {
-      "format": "family_drama_2d",
-      "topic": "Chhote bhai ki padhai ke liye bade bhai ne chhodi apni naukri"
-    },
-    {
       "format": "desi_horror_3d",
       "topic": "Sunsan highway par lift maangne wali safed saree wali aurat"
     },
@@ -65,6 +61,14 @@
       "title": "भूखे फ़कीर को दी आखरी रोटी! मिला चमत्कार 😭 #shorts",
       "r2_url": null,
       "youtube_url": "https://youtube.com/shorts/Bdcf4IH2bag"
+    },
+    {
+      "completed_at": "2026-12-14T08:33:38.802062+00:00",
+      "format": "family_drama_2d",
+      "topic": "Chhote bhai ki padhai ke liye bade bhai ne chhodi apni naukri",
+      "title": "भाई की खातिर छोड़ दी बड़ी नौकरी 😭 #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/WciyknlKdiY"
     }
   ]
 }
