@@ -1,16 +1,52 @@
 {
   "pending": [
     {
-      "format": "desi_horror_3d",
-      "topic": "Sunsan highway par lift maangne wali safed saree wali aurat"
-    },
-    {
       "format": "mythology_epic",
       "topic": "Hanuman ji ne kyun toda tha apna hi banaya hua Ramayan"
     },
     {
       "format": "desi_comedy_2d",
       "topic": "Exam result ke din Indian ghar ka mahol"
+    },
+    {
+      "format": "village_moral_3d",
+      "topic": "Gaon ke anpadh kumhar ki mitti ki murtion mein chupaa jaadui rahasya"
+    },
+    {
+      "format": "family_drama_2d",
+      "topic": "Kitchen mein chai girne par saas aur nayi bahu ka emotional twist"
+    },
+    {
+      "format": "desi_horror_3d",
+      "topic": "Bandh purane hostel ke kamre 304 mein raat ko bajne wali paayal ki aawaz"
+    },
+    {
+      "format": "mythology_epic",
+      "topic": "Jab Yamraj ne ek chote se bachche ke samne apas mein shart haar li thi"
+    },
+    {
+      "format": "desi_comedy_2d",
+      "topic": "Jab Indian mummy ne sabhi rishtedaron ke samne WhatsApp status par personal photo laga di"
+    },
+    {
+      "format": "village_moral_3d",
+      "topic": "Purane kuen se paani nikalne wale andhe buzurg ki ek ajeeb bhavishyavani"
+    },
+    {
+      "format": "family_drama_2d",
+      "topic": "Diwali ki raat do saal se bichhde bhaiyon ka achanak aana aur purana dukh"
+    },
+    {
+      "format": "desi_horror_3d",
+      "topic": "Khet ke beech akele tube-well par nahaate samne dikhne wali parchhayi"
+    },
+    {
+      "format": "mythology_epic",
+      "topic": "Karna ke daan veer roop ki ek aisi pariksha jo aaj tak kisi ko nahi pata"
+    },
+    {
+      "format": "desi_comedy_2d",
+      "topic": "Bade shahar se gaon aaye bete ki desi toilet mein fasne ke baad ki halat"
     }
   ],
   "completed": [
@@ -69,6 +105,14 @@
       "title": "भाई की खातिर छोड़ दी बड़ी नौकरी 😭 #shorts",
       "r2_url": null,
       "youtube_url": "https://youtube.com/shorts/WciyknlKdiY"
+    },
+    {
+      "completed_at": "2026-12-14T15:03:44.511255+00:00",
+      "format": "desi_horror_3d",
+      "topic": "Sunsan highway par lift maangne wali safed saree wali aurat",
+      "title": "सुनसान हाईवे पर सफेद साड़ी वाली औरत 👻 #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/sBqd4Uj-mC4"
     }
   ]
 }
