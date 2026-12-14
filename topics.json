@@ -1,10 +1,6 @@
 {
   "pending": [
     {
-      "format": "village_moral_3d",
-      "topic": "Ekdum bhookhe fakir ko apni aakhiri roti dene wale bachche ka chamatkar"
-    },
-    {
       "format": "family_drama_2d",
       "topic": "Chhote bhai ki padhai ke liye bade bhai ne chhodi apni naukri"
     },
@@ -61,6 +57,14 @@
       "title": "Jab Indian Papa Ne Chalaya Pehla Smartphone #shorts",
       "r2_url": null,
       "youtube_url": "https://youtube.com/shorts/8hfA2AqafXY"
+    },
+    {
+      "completed_at": "2026-12-14T03:58:44.900840+00:00",
+      "format": "village_moral_3d",
+      "topic": "Ekdum bhookhe fakir ko apni aakhiri roti dene wale bachche ka chamatkar",
+      "title": "भूखे फ़कीर को दी आखरी रोटी! मिला चमत्कार 😭 #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/Bdcf4IH2bag"
     }
   ]
 }
