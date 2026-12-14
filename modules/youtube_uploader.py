@@ -1,9 +1,10 @@
 """
 Uploads rendered 9:16 Hindi Short directly to YouTube via YouTube Data API v3
-using an OAuth2 refresh token. Skips gracefully if YouTube credentials are unset.
+using an OAuth2 refresh token. Includes retry backoff for transient network errors.
 """
 
 import os
+import time
 from pathlib import Path
 
 
@@ -15,10 +16,10 @@ def upload_to_youtube(
     client_id = (os.getenv("YOUTUBE_CLIENT_ID") or "").strip()
     client_secret = (os.getenv("YOUTUBE_CLIENT_SECRET") or "").strip()
     refresh_token = (os.getenv("YOUTUBE_REFRESH_TOKEN") or "").strip()
-    privacy = (privacy_status or os.getenv("YOUTUBE_PRIVACY") or "private").strip().lower()
+    privacy = (privacy_status or os.getenv("YOUTUBE_PRIVACY") or "public").strip().lower()
 
     if privacy not in ("public", "unlisted", "private"):
-        privacy = "private"
+        privacy = "public"
 
     if not (client_id and client_secret and refresh_token):
         print("  [YT] YouTube OAuth credentials not set, skipping YouTube upload.")
@@ -33,19 +34,7 @@ def upload_to_youtube(
         print("  [YT] google-api-python-client not installed. Run: pip install -r requirements.txt")
         return None
 
-    creds = Credentials(
-        token=None,
-        refresh_token=refresh_token,
-        token_uri="https://oauth2.googleapis.com/token",
-        client_id=client_id,
-        client_secret=client_secret,
-        scopes=["https://www.googleapis.com/auth/youtube.upload"],
-    )
-    creds.refresh(Request())
-
-    youtube = build("youtube", "v3", credentials=creds)
-
-    raw_title = (script_data.get("title") or "Hindi Moral Story #shorts").strip()
+    raw_title = (script_data.get("title") or "हिंदी नैतिक कहानी #shorts").strip()
     if "#shorts" not in raw_title.lower():
         raw_title = f"{raw_title} #shorts"
     title = raw_title[:100]
@@ -70,15 +59,42 @@ def upload_to_youtube(
         },
     }
 
-    print(f"  [YT] Uploading Short to YouTube (privacy: {privacy})...")
-    media = MediaFileUpload(str(video_path), mimetype="video/mp4", chunksize=4 * 1024 * 1024, resumable=True)
-    request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+    last_err = None
+    for attempt in range(1, 4):
+        try:
+            creds = Credentials(
+                token=None,
+                refresh_token=refresh_token,
+                token_uri="https://oauth2.googleapis.com/token",
+                client_id=client_id,
+                client_secret=client_secret,
+                scopes=["https://www.googleapis.com/auth/youtube.upload"],
+            )
+            creds.refresh(Request())
 
-    response = None
-    while response is None:
-        _, response = request.next_chunk()
+            youtube = build("youtube", "v3", credentials=creds)
+            print(f"  [YT] Uploading Short to YouTube (privacy: {privacy}, attempt {attempt}/3)...")
+            media = MediaFileUpload(str(video_path), mimetype="video/mp4", chunksize=4 * 1024 * 1024, resumable=True)
+            request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
 
-    video_id = response.get("id")
-    yt_url = f"https://youtube.com/shorts/{video_id}"
-    print(f"  [YT] Published ({privacy}) -> {yt_url}")
-    return yt_url
+            response = None
+            while response is None:
+                _, response = request.next_chunk()
+
+            video_id = response.get("id")
+            yt_url = f"https://youtube.com/shorts/{video_id}"
+            print(f"  [YT] Published ({privacy}) -> {yt_url}")
+            return yt_url
+
+        except Exception as e:
+            last_err = e
+            print(f"  [YT] Upload attempt {attempt}/3 failed: {e}")
+            if "invalid_grant" in str(e).lower():
+                raise RuntimeError(
+                    "YouTube OAuth refresh token expired (invalid_grant). "
+                    "Publish your OAuth app in Google Cloud Console -> Audience and regenerate YOUTUBE_REFRESH_TOKEN."
+                ) from e
+            if attempt < 3:
+                time.sleep(5 * attempt)
+
+    raise RuntimeError(f"YouTube upload failed after 3 attempts: {last_err}")

@@ -5,7 +5,7 @@ on:
     inputs:
       format:
         description: "Story format (leave 'auto' to follow topics.json queue)"
-        required: true
+        required: false
         default: "auto"
         type: choice
         options:
@@ -22,22 +22,18 @@ on:
         type: string
       youtube_privacy:
         description: "YouTube upload privacy (if YouTube secrets are configured)"
-        required: true
+        required: false
         default: "public"
         type: choice
         options:
-          - private
-          - unlisted
           - public
+          - unlisted
+          - private
       skip_uploads:
         description: "Skip R2 / YouTube / Notification uploads (Artifact only)"
-        required: true
+        required: false
         default: false
         type: boolean
-
-  # Runs twice daily at 10:00 AM IST (04:30 UTC) and 6:00 PM IST (12:30 UTC)
-  schedule:
-    - cron: "30 4,12 * * *"
 
 permissions:
   contents: write
@@ -116,7 +112,10 @@ jobs:
           if ! git diff --staged --quiet; then
             git commit -m "chore: mark generated topic completed [skip ci]"
             for i in 1 2 3; do
-              git pull --rebase origin main && git push && break
+              if git pull --rebase origin main && git push; then
+                break
+              fi
+              git rebase --abort || true
               sleep 3
             done
           fi
