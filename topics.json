@@ -1,10 +1,6 @@
 {
   "pending": [
     {
-      "format": "desi_comedy_2d",
-      "topic": "Exam result ke din Indian ghar ka mahol"
-    },
-    {
       "format": "village_moral_3d",
       "topic": "Gaon ke anpadh kumhar ki mitti ki murtion mein chupaa jaadui rahasya"
     },
@@ -117,6 +113,14 @@
       "title": "हनुमान जी ने क्यों तोड़ा था अपना ही लिखा रामायण? ⚡ #shorts",
       "r2_url": null,
       "youtube_url": "https://youtube.com/shorts/4ErVW6e5nn8"
+    },
+    {
+      "completed_at": "2026-12-15T08:33:58.812621+00:00",
+      "format": "desi_comedy_2d",
+      "topic": "Exam result ke din Indian ghar ka mahol",
+      "title": "रिजल्ट के दिन इंडियन घर का हाल 💀 #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/E60eJwgix2w"
     }
   ]
 }
