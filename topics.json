@@ -1,10 +1,6 @@
 {
   "pending": [
     {
-      "format": "mythology_epic",
-      "topic": "Hanuman ji ne kyun toda tha apna hi banaya hua Ramayan"
-    },
-    {
       "format": "desi_comedy_2d",
       "topic": "Exam result ke din Indian ghar ka mahol"
     },
@@ -113,6 +109,14 @@
       "title": "सुनसान हाईवे पर सफेद साड़ी वाली औरत 👻 #shorts",
       "r2_url": null,
       "youtube_url": "https://youtube.com/shorts/sBqd4Uj-mC4"
+    },
+    {
+      "completed_at": "2026-12-15T04:01:27.274321+00:00",
+      "format": "mythology_epic",
+      "topic": "Hanuman ji ne kyun toda tha apna hi banaya hua Ramayan",
+      "title": "हनुमान जी ने क्यों तोड़ा था अपना ही लिखा रामायण? ⚡ #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/4ErVW6e5nn8"
     }
   ]
 }
