@@ -1,10 +1,6 @@
 {
   "pending": [
     {
-      "format": "family_drama_2d",
-      "topic": "Kitchen mein chai girne par saas aur nayi bahu ka emotional twist"
-    },
-    {
       "format": "desi_horror_3d",
       "topic": "Bandh purane hostel ke kamre 304 mein raat ko bajne wali paayal ki aawaz"
     },
@@ -125,6 +121,14 @@
       "title": "कुम्हार की मूर्ति का जादुई सच 😱 #shorts",
       "r2_url": null,
       "youtube_url": "https://youtube.com/shorts/XHcfkm6QQWU"
+    },
+    {
+      "completed_at": "2026-12-16T04:00:07.173297+00:00",
+      "format": "family_drama_2d",
+      "topic": "Kitchen mein chai girne par saas aur nayi bahu ka emotional twist",
+      "title": "चाय गिरी तो सासू माँ ने जो किया, दिल जीत लेगा! ☕️ #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/6_qDq5WshmA"
     }
   ]
 }
