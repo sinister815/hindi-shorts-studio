@@ -1,10 +1,6 @@
 {
   "pending": [
     {
-      "format": "family_drama_2d",
-      "topic": "Diwali ki raat do saal se bichhde bhaiyon ka achanak aana aur purana dukh"
-    },
-    {
       "format": "desi_horror_3d",
       "topic": "Khet ke beech akele tube-well par nahaate samne dikhne wali parchhayi"
     },
@@ -145,6 +141,14 @@
       "title": "अंधे बाबा की रहस्यमयी भविष्यवाणी 👁️ #shorts",
       "r2_url": null,
       "youtube_url": "https://youtube.com/shorts/yPCxBwSlfW4"
+    },
+    {
+      "completed_at": "2026-12-18T04:02:26.742101+00:00",
+      "format": "family_drama_2d",
+      "topic": "Diwali ki raat do saal se bichhde bhaiyon ka achanak aana aur purana dukh",
+      "title": "दीवाली की रात खोया भाई वापस आया 😭 #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/PvodtxoHrvk"
     }
   ]
 }
