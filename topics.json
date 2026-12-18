@@ -1,16 +1,52 @@
 {
   "pending": [
     {
-      "format": "desi_horror_3d",
-      "topic": "Khet ke beech akele tube-well par nahaate samne dikhne wali parchhayi"
-    },
-    {
       "format": "mythology_epic",
       "topic": "Karna ke daan veer roop ki ek aisi pariksha jo aaj tak kisi ko nahi pata"
     },
     {
       "format": "desi_comedy_2d",
       "topic": "Bade shahar se gaon aaye bete ki desi toilet mein fasne ke baad ki halat"
+    },
+    {
+      "format": "village_moral_3d",
+      "topic": "Gaon ke sukhe talaab mein achanak sona milne par poore gaon ka badalta roop aur ek bachche ka faisla"
+    },
+    {
+      "format": "family_drama_2d",
+      "topic": "Bade bete ki shaadi ke baad chote bhai ko ghar se nikalne wali saas ka achanak aana badlaav"
+    },
+    {
+      "format": "desi_horror_3d",
+      "topic": "Raat ko gaon ke purane aam ke baag mein akele jaane wale delivery boy ka darr aur sach"
+    },
+    {
+      "format": "mythology_epic",
+      "topic": "Bhishma Pitamah ki wo ichha mrityu ka rahasya jo Mahabharat ke yuddh ke baad khula"
+    },
+    {
+      "format": "desi_comedy_2d",
+      "topic": "Jab Indian dadaji ne pehli baar Smart TV par YouTube shorts chalana shuru kiya"
+    },
+    {
+      "format": "village_moral_3d",
+      "topic": "Andhe bhikari ki ek aisi dua jisne gaon ke sabse amir aadmi ko pal bhar mein kangaal kar diya"
+    },
+    {
+      "format": "family_drama_2d",
+      "topic": "Saas aur bahu ki roz ki ladai ke beech achanak aaye ek purane khat ka emotional bomb"
+    },
+    {
+      "format": "desi_horror_3d",
+      "topic": "Purane purane haveli ke basement mein chhipa wo aaina jo sach mein aane wala kal dikhata hai"
+    },
+    {
+      "format": "mythology_epic",
+      "topic": "Jab Lord Shiva ne ek bhakt ki pariksha lene ke liye khud sadhu ka roop dharan kiya tha"
+    },
+    {
+      "format": "desi_comedy_2d",
+      "topic": "Indian shaadi ke sangeet function mein jab uncle ji ka dance step viral ho gaya"
     }
   ],
   "completed": [
@@ -149,6 +185,14 @@
       "title": "दीवाली की रात खोया भाई वापस आया 😭 #shorts",
       "r2_url": null,
       "youtube_url": "https://youtube.com/shorts/PvodtxoHrvk"
+    },
+    {
+      "completed_at": "2026-12-18T08:33:54.028295+00:00",
+      "format": "desi_horror_3d",
+      "topic": "Khet ke beech akele tube-well par nahaate samne dikhne wali parchhayi",
+      "title": "ट्यूबवेल की खौफनाक परछाईं 😱 #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/fYd36PDHq8A"
     }
   ]
 }
