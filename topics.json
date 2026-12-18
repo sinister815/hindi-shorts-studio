@@ -1,10 +1,6 @@
 {
   "pending": [
     {
-      "format": "mythology_epic",
-      "topic": "Karna ke daan veer roop ki ek aisi pariksha jo aaj tak kisi ko nahi pata"
-    },
-    {
       "format": "desi_comedy_2d",
       "topic": "Bade shahar se gaon aaye bete ki desi toilet mein fasne ke baad ki halat"
     },
@@ -193,6 +189,14 @@
       "title": "ट्यूबवेल की खौफनाक परछाईं 😱 #shorts",
       "r2_url": null,
       "youtube_url": "https://youtube.com/shorts/fYd36PDHq8A"
+    },
+    {
+      "completed_at": "2026-12-18T15:06:48.924836+00:00",
+      "format": "mythology_epic",
+      "topic": "Karna ke daan veer roop ki ek aisi pariksha jo aaj tak kisi ko nahi pata",
+      "title": "दानवीर कर्ण की वो परीक्षा जिसने कृष्ण को भी रुला दिया 😱 #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/WYMWOw0lTaM"
     }
   ]
 }
