@@ -4,6 +4,7 @@ using an OAuth2 refresh token. Includes retry backoff for transient network erro
 """
 
 import os
+import re
 import time
 from pathlib import Path
 
@@ -34,10 +35,13 @@ def upload_to_youtube(
         print("  [YT] google-api-python-client not installed. Run: pip install -r requirements.txt")
         return None
 
-    raw_title = (script_data.get("title") or "हिंदी नैतिक कहानी #shorts").strip()
+    raw_title = (script_data.get("title") or "Hindi Moral Story #shorts").strip()
     if "#shorts" not in raw_title.lower():
-        raw_title = f"{raw_title} #shorts"
-    title = raw_title[:100]
+        raw_title = f"{raw_title[:92].rstrip()} #shorts"
+    elif len(raw_title) > 100:
+        clean_title = re.sub(r"\s*#shorts\b", "", raw_title, flags=re.IGNORECASE).strip()
+        raw_title = f"{clean_title[:92].rstrip()} #shorts"
+    title = raw_title
 
     description = (
         f"{script_data.get('description', '')}\n\n"

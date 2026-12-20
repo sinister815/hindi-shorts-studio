@@ -66,7 +66,7 @@ DO NOT repeat or closely paraphrase any of these already-used topics:
 {json.dumps(existing_titles, ensure_ascii=False)}
 
 Rules:
-- Each item must have a "format" (one of {allowed_formats}) and a short "topic" in Hinglish or Hindi.
+- Each item must have a "format" (one of {allowed_formats}) and a short "topic" in Hinglish (Hindi written in Roman English letters only, NO Devanagari).
 - Make every story emotionally gripping, twist-driven, or relatable for Indian audiences (18-45).
 - Return ONLY a valid JSON array of objects:
 [
