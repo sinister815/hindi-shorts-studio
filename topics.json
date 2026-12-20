@@ -1,10 +1,6 @@
 {
   "pending": [
     {
-      "format": "mythology_epic",
-      "topic": "Bhishma Pitamah ki wo ichha mrityu ka rahasya jo Mahabharat ke yuddh ke baad khula"
-    },
-    {
       "format": "desi_comedy_2d",
       "topic": "Jab Indian dadaji ne pehli baar Smart TV par YouTube shorts chalana shuru kiya"
     },
@@ -213,6 +209,14 @@
       "title": "आम के बाग़ का खौफनाक सच 👻 #shorts",
       "r2_url": null,
       "youtube_url": "https://youtube.com/shorts/0mm8aD6sn_8"
+    },
+    {
+      "completed_at": "2026-12-20T08:33:38.178103+00:00",
+      "format": "mythology_epic",
+      "topic": "Bhishma Pitamah ki wo ichha mrityu ka rahasya jo Mahabharat ke yuddh ke baad khula",
+      "title": "भीष्म पितामह की इच्छा मृत्यु का सबसे बड़ा रहस्य! 🤫 #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/x22rBBmlCXo"
     }
   ]
 }
