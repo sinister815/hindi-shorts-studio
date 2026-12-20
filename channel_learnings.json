@@ -1,0 +1,325 @@
+{
+  "updated_at": "2026-12-20T18:45:29.576113+00:00",
+  "window_days": 30,
+  "data_source": "youtube_data_api_public_only",
+  "mature_shorts_analyzed": 19,
+  "medians": {
+    "views": 5.0,
+    "engaged_views": 5.0,
+    "engaged_ratio_pct": 0.0,
+    "avg_view_pct": 0.0,
+    "avg_view_sec": 0.0,
+    "engagement_rate_pct": 0.0,
+    "subs_per_1k_engaged": 0.0,
+    "duration_sec": 48.5
+  },
+  "format_leaderboard": [
+    {
+      "format": "desi_comedy_2d",
+      "count": 3,
+      "median_views": 24.0,
+      "median_engaged_views": 24.0,
+      "median_avg_view_pct": 0.0,
+      "median_engagement_rate_pct": 0.0
+    },
+    {
+      "format": "desi_horror_3d",
+      "count": 4,
+      "median_views": 7.5,
+      "median_engaged_views": 7.5,
+      "median_avg_view_pct": 0.0,
+      "median_engagement_rate_pct": 0.0
+    },
+    {
+      "format": "mythology_epic",
+      "count": 4,
+      "median_views": 4.0,
+      "median_engaged_views": 4.0,
+      "median_avg_view_pct": 0.0,
+      "median_engagement_rate_pct": 1.48
+    },
+    {
+      "format": "family_drama_2d",
+      "count": 4,
+      "median_views": 2.5,
+      "median_engaged_views": 2.5,
+      "median_avg_view_pct": 0.0,
+      "median_engagement_rate_pct": 0.0
+    },
+    {
+      "format": "village_moral_3d",
+      "count": 4,
+      "median_views": 0.5,
+      "median_engaged_views": 0.5,
+      "median_avg_view_pct": 0.0,
+      "median_engagement_rate_pct": 0.0
+    }
+  ],
+  "top_shorts": [
+    {
+      "video_id": "-Dyyvhv1k00",
+      "youtube_url": "https://youtube.com/shorts/-Dyyvhv1k00",
+      "format": "mythology_epic",
+      "topic": "Mahabharat ka woh yoddha jise Krishna ne bhi pranam kiya",
+      "title": "Mahabharat Ka Woh Yoddha Jise Krishna Ne Bhi Pranam Kiya #shorts",
+      "age_days": 7.9,
+      "duration_sec": 67,
+      "virality_score": null,
+      "hook_score": null,
+      "hashtags": [],
+      "views": 135,
+      "engaged_views": 135,
+      "engaged_ratio_pct": null,
+      "avg_view_pct": null,
+      "avg_view_sec": null,
+      "likes": 4,
+      "comments": 0,
+      "shares": 0,
+      "engagement_rate_pct": 2.96,
+      "subscribers_gained": null,
+      "subscribers_lost": null,
+      "subs_per_1k_engaged": null
+    },
+    {
+      "video_id": "azN-Saw916I",
+      "youtube_url": "https://youtube.com/shorts/azN-Saw916I",
+      "format": "desi_comedy_2d",
+      "topic": "Jab Indian mummy ne sabhi rishtedaron ke samne WhatsApp status par personal photo laga di",
+      "title": "मम्मी का WhatsApp स्टेटस और इज्जत का फालूदा 💀 #shorts",
+      "age_days": 3.4,
+      "duration_sec": 43,
+      "virality_score": null,
+      "hook_score": null,
+      "hashtags": [],
+      "views": 32,
+      "engaged_views": 32,
+      "engaged_ratio_pct": null,
+      "avg_view_pct": null,
+      "avg_view_sec": null,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "engagement_rate_pct": 0.0,
+      "subscribers_gained": null,
+      "subscribers_lost": null,
+      "subs_per_1k_engaged": null
+    },
+    {
+      "video_id": "8hfA2AqafXY",
+      "youtube_url": "https://youtube.com/shorts/8hfA2AqafXY",
+      "format": "desi_comedy_2d",
+      "topic": "Jab Indian Papa ne pehli baar smartphone chalaya",
+      "title": "Jab Indian Papa Ne Chalaya Pehla Smartphone #shorts",
+      "age_days": 7.0,
+      "duration_sec": 46,
+      "virality_score": null,
+      "hook_score": null,
+      "hashtags": [],
+      "views": 24,
+      "engaged_views": 24,
+      "engaged_ratio_pct": null,
+      "avg_view_pct": null,
+      "avg_view_sec": null,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "engagement_rate_pct": 0.0,
+      "subscribers_gained": null,
+      "subscribers_lost": null,
+      "subs_per_1k_engaged": null
+    },
+    {
+      "video_id": "nDNV_1LfHxE",
+      "youtube_url": "https://youtube.com/shorts/nDNV_1LfHxE",
+      "format": "village_moral_3d",
+      "topic": "Garib kisan ki imaandari aur sone ka thaila",
+      "title": "गरीब किसान की ईमानदारी और सोने का थैला | Emotional Moral Story #shorts",
+      "age_days": 10.6,
+      "duration_sec": 81,
+      "virality_score": null,
+      "hook_score": null,
+      "hashtags": [],
+      "views": 15,
+      "engaged_views": 15,
+      "engaged_ratio_pct": null,
+      "avg_view_pct": null,
+      "avg_view_sec": null,
+      "likes": 5,
+      "comments": 0,
+      "shares": 0,
+      "engagement_rate_pct": 33.33,
+      "subscribers_gained": null,
+      "subscribers_lost": null,
+      "subs_per_1k_engaged": null
+    }
+  ],
+  "worst_shorts": [
+    {
+      "video_id": "yPCxBwSlfW4",
+      "youtube_url": "https://youtube.com/shorts/yPCxBwSlfW4",
+      "format": "village_moral_3d",
+      "topic": "Purane kuen se paani nikalne wale andhe buzurg ki ek ajeeb bhavishyavani",
+      "title": "अंधे बाबा की रहस्यमयी भविष्यवाणी 👁️ #shorts",
+      "age_days": 3.2,
+      "duration_sec": 51,
+      "virality_score": null,
+      "hook_score": null,
+      "hashtags": [],
+      "views": 0,
+      "engaged_views": 0,
+      "engaged_ratio_pct": null,
+      "avg_view_pct": null,
+      "avg_view_sec": null,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "engagement_rate_pct": 0.0,
+      "subscribers_gained": null,
+      "subscribers_lost": null,
+      "subs_per_1k_engaged": null,
+      "diagnosis_codes": [
+        "SHORTS_FEED_STALL",
+        "DEVANAGARI_TITLE"
+      ],
+      "why_it_failed": [
+        "Distribution stalled early (0 views; tiny feed impressions).",
+        "Older Devanagari title detected (less aligned with target Hinglish packaging)."
+      ],
+      "fix_for_next_short": [
+        "Tighten topic stakes & test stronger cold-open first frame + Hinglish hook in Scene 1.",
+        "Keep titles in crisp Roman Hinglish under 75 characters."
+      ]
+    },
+    {
+      "video_id": "6_qDq5WshmA",
+      "youtube_url": "https://youtube.com/shorts/6_qDq5WshmA",
+      "format": "family_drama_2d",
+      "topic": "Kitchen mein chai girne par saas aur nayi bahu ka emotional twist",
+      "title": "चाय गिरी तो सासू माँ ने जो किया, दिल जीत लेगा! ☕️ #shorts",
+      "age_days": 4.6,
+      "duration_sec": 62,
+      "virality_score": null,
+      "hook_score": null,
+      "hashtags": [],
+      "views": 0,
+      "engaged_views": 0,
+      "engaged_ratio_pct": null,
+      "avg_view_pct": null,
+      "avg_view_sec": null,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "engagement_rate_pct": 0.0,
+      "subscribers_gained": null,
+      "subscribers_lost": null,
+      "subs_per_1k_engaged": null,
+      "diagnosis_codes": [
+        "SHORTS_FEED_STALL",
+        "DEVANAGARI_TITLE"
+      ],
+      "why_it_failed": [
+        "Distribution stalled early (0 views; tiny feed impressions).",
+        "Older Devanagari title detected (less aligned with target Hinglish packaging)."
+      ],
+      "fix_for_next_short": [
+        "Tighten topic stakes & test stronger cold-open first frame + Hinglish hook in Scene 1.",
+        "Keep titles in crisp Roman Hinglish under 75 characters."
+      ]
+    },
+    {
+      "video_id": "Bdcf4IH2bag",
+      "youtube_url": "https://youtube.com/shorts/Bdcf4IH2bag",
+      "format": "village_moral_3d",
+      "topic": "Ekdum bhookhe fakir ko apni aakhiri roti dene wale bachche ka chamatkar",
+      "title": "भूखे फ़कीर को दी आखरी रोटी! मिला चमत्कार 😭 #shorts",
+      "age_days": 6.6,
+      "duration_sec": null,
+      "virality_score": null,
+      "hook_score": null,
+      "hashtags": [],
+      "views": 0,
+      "engaged_views": 0,
+      "engaged_ratio_pct": null,
+      "avg_view_pct": null,
+      "avg_view_sec": null,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "engagement_rate_pct": 0.0,
+      "subscribers_gained": null,
+      "subscribers_lost": null,
+      "subs_per_1k_engaged": null,
+      "diagnosis_codes": [
+        "SHORTS_FEED_STALL",
+        "DEVANAGARI_TITLE"
+      ],
+      "why_it_failed": [
+        "Distribution stalled early (0 views; tiny feed impressions).",
+        "Older Devanagari title detected (less aligned with target Hinglish packaging)."
+      ],
+      "fix_for_next_short": [
+        "Tighten topic stakes & test stronger cold-open first frame + Hinglish hook in Scene 1.",
+        "Keep titles in crisp Roman Hinglish under 75 characters."
+      ]
+    },
+    {
+      "video_id": "2gHmzqupiSI",
+      "youtube_url": "https://youtube.com/shorts/2gHmzqupiSI",
+      "format": "desi_horror_3d",
+      "topic": "Bandh purane hostel ke kamre 304 mein raat ko bajne wali paayal ki aawaz",
+      "title": "हॉस्टल के कमरा नंबर 304 का खौफनाक राज 👣 #shorts",
+      "age_days": 4.4,
+      "duration_sec": 47,
+      "virality_score": null,
+      "hook_score": null,
+      "hashtags": [],
+      "views": 1,
+      "engaged_views": 1,
+      "engaged_ratio_pct": null,
+      "avg_view_pct": null,
+      "avg_view_sec": null,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "engagement_rate_pct": 0.0,
+      "subscribers_gained": null,
+      "subscribers_lost": null,
+      "subs_per_1k_engaged": null,
+      "diagnosis_codes": [
+        "SHORTS_FEED_STALL",
+        "DEVANAGARI_TITLE"
+      ],
+      "why_it_failed": [
+        "Distribution stalled early (1 views; tiny feed impressions).",
+        "Older Devanagari title detected (less aligned with target Hinglish packaging)."
+      ],
+      "fix_for_next_short": [
+        "Tighten topic stakes & test stronger cold-open first frame + Hinglish hook in Scene 1.",
+        "Keep titles in crisp Roman Hinglish under 75 characters."
+      ]
+    }
+  ],
+  "double_down_patterns": [
+    "Focus on desi_comedy_2d format which leads with a median of 24 views",
+    "Utilize high-performing mythology_epic topic angles such as Mahabharat character spotlights (yielding 135 views)",
+    "Incorporate relatable domestic and cultural conflicts like Indian family interactions and WhatsApp statuses",
+    "Target durations in the 43 to 67 second range for storytelling narrative depth"
+  ],
+  "avoid_patterns": [
+    "Avoid using pure Devanagari script for titles as they correlate with zero views and feed stalls",
+    "Avoid village_moral_3d formats which show very low median views (0.5)",
+    "Prevent early distribution stalls by refining packaging and hook optimization before publishing",
+    "Avoid untargeted or overly slow moral pacing that leads to feed impressions stalling out completely"
+  ],
+  "next_short_rules": [
+    "Write titles and hooks entirely using Hinglish packaging instead of pure Devanagari script",
+    "Open comedy and drama shorts immediately with relatable everyday Indian household scenarios",
+    "Structure mythology content around legendary figures and lesser-known questions about Krishna or Mahabharat",
+    "Keep total video durations close to the channel median and proven length window",
+    "Ensure the first 3 seconds state an unignorable premise or emotional trigger to bypass feed stalls"
+  ],
+  "recommended_duration_sec": [
+    43,
+    67
+  ]
+}
