@@ -1,10 +1,6 @@
 {
   "pending": [
     {
-      "format": "desi_comedy_2d",
-      "topic": "Jab Indian dadaji ne pehli baar Smart TV par YouTube shorts chalana shuru kiya"
-    },
-    {
       "format": "village_moral_3d",
       "topic": "Andhe bhikari ki ek aisi dua jisne gaon ke sabse amir aadmi ko pal bhar mein kangaal kar diya"
     },
@@ -217,6 +213,14 @@
       "title": "भीष्म पितामह की इच्छा मृत्यु का सबसे बड़ा रहस्य! 🤫 #shorts",
       "r2_url": null,
       "youtube_url": "https://youtube.com/shorts/x22rBBmlCXo"
+    },
+    {
+      "completed_at": "2026-12-20T15:01:45.616629+00:00",
+      "format": "desi_comedy_2d",
+      "topic": "Jab Indian dadaji ne pehli baar Smart TV par YouTube shorts chalana shuru kiya",
+      "title": "दादाजी ने चलाया स्मार्ट टीवी पर YouTube! 💀 #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/PkpPZF-MOhA"
     }
   ]
 }
