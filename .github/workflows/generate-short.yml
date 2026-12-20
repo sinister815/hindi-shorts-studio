@@ -91,6 +91,8 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YOUTUBE_PRIVACY: ${{ github.event.inputs.youtube_privacy || 'public' }}
+          ENABLE_VIRALITY_EVAL: "true"
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
           ARGS="--auto-topic"
           if [ -n "${{ github.event.inputs.topic }}" ]; then

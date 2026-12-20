@@ -1,12 +1,30 @@
 """
 Uploads rendered 9:16 Hindi Short directly to YouTube via YouTube Data API v3
-using an OAuth2 refresh token. Includes retry backoff for transient network errors.
+using an OAuth2 refresh token. Includes retry backoff, curated Hinglish hashtag
+support, and strict 500-char hidden tags capping.
 """
 
 import os
 import re
 import time
 from pathlib import Path
+
+
+def _cap_youtube_tags(raw_tags: list[str], max_chars: int = 450) -> list[str]:
+    selected = []
+    total = 0
+    seen = set()
+    for t in raw_tags:
+        clean = re.sub(r"\s+", " ", str(t or "").strip().lstrip("#"))
+        if not clean or clean.lower() in seen:
+            continue
+        cost = len(clean) + (2 if " " in clean else 0) + (1 if selected else 0)
+        if total + cost > max_chars:
+            continue
+        selected.append(clean)
+        seen.add(clean.lower())
+        total += cost
+    return selected
 
 
 def upload_to_youtube(
@@ -43,12 +61,16 @@ def upload_to_youtube(
         raw_title = f"{clean_title[:92].rstrip()} #shorts"
     title = raw_title
 
-    description = (
-        f"{script_data.get('description', '')}\n\n"
-        "#shorts #hindistory #hindikahaniya #moralstory #youtubeshorts"
-    ).strip()
+    raw_desc = (script_data.get("description") or "").strip()
+    if script_data.get("hashtags"):
+        description = raw_desc
+    else:
+        description = f"{raw_desc}\n\n#hindikahaniya #moralstory #hindistory #shorts".strip()
 
-    tags = list(dict.fromkeys((script_data.get("tags") or []) + ["shorts", "hindi story", "hindi kahaniya"]))[:25]
+    tags = _cap_youtube_tags(
+        (script_data.get("tags") or []) + ["shorts", "hindi story", "hindi kahaniya"],
+        max_chars=450,
+    )
 
     body = {
         "snippet": {

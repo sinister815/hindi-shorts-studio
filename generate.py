@@ -10,14 +10,16 @@ Supports:
 
 import argparse
 import json
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
 from dotenv import load_dotenv
 
 from config.formats import FORMATS
-from modules.topic_manager import pop_next_topic, mark_topic_completed
+from modules.topic_manager import pop_next_topic_with_meta, mark_topic_completed
 from modules.script_generator import generate_story_script
+from modules.virality_evaluator import optimize_script_metadata_and_hashtags
 from modules.tts_engine import generate_audio_and_subtitles, _probe_duration
 from modules.image_generator import generate_scene_images
 from modules.i2v_hook import try_generate_i2v_hook
@@ -37,7 +39,7 @@ def interactive_prompt() -> tuple[str, str]:
     idx = max(0, min(len(keys) - 1, int(choice) - 1)) if choice.isdigit() else 0
     format_key = keys[idx]
 
-    topic = input("Enter Hindi/Hinglish story topic: ").strip()
+    topic = input("Enter Hinglish/Hindi story topic: ").strip()
     if not topic:
         topic = "Garib kisan aur uski imaandari ka fal"
     return format_key, topic
@@ -49,17 +51,20 @@ def main():
     parser = argparse.ArgumentParser(description="Hindi Shorts Local & Cloud Video Studio")
     parser.add_argument("--topic", type=str, help="Story topic")
     parser.add_argument("--format", type=str, default=None, choices=list(FORMATS.keys()), help="Story format template")
-    parser.add_argument("--scenes", type=int, default=10, help="Number of scenes (default: 10)")
-    parser.add_argument("--auto-topic", action="store_true", help="Pick next topic from topics.json & auto-replenish")
+    parser.add_argument("--scenes", type=int, default=8, help="Number of scenes (default: 8 for tighter ~40-50s pacing)")
+    parser.add_argument("--auto-topic", action="store_true", help="Pick highest-scoring topic from topics.json & auto-replenish")
     parser.add_argument("--from-json", type=str, help="Use an existing script JSON")
     parser.add_argument("--run-dir", type=str, help="Resume an existing run folder")
     parser.add_argument("--audio-only", action="store_true", help="Only generate Hindi audio + subtitles")
     parser.add_argument("--no-upload", action="store_true", help="Skip R2, YouTube, and Telegram/Discord uploads")
+    parser.add_argument("--no-eval", action="store_true", help="Disable virality evaluator & hashtag optimizer")
     parser.add_argument("--youtube-privacy", type=str, default=None, choices=["private", "unlisted", "public"])
     args = parser.parse_args()
 
+    use_eval = (not args.no_eval) and (os.getenv("ENABLE_VIRALITY_EVAL", "true").lower() == "true")
     selected_topic: str | None = None
     selected_format: str = args.format or "village_moral_3d"
+    topic_meta: dict = {}
 
     # Step 1: Load or Generate Script
     if args.run_dir:
@@ -87,25 +92,44 @@ def main():
             print(f"\n[1/6] Loaded script from {src} ({len(script_data['scenes'])} scenes)")
         else:
             if args.auto_topic:
-                selected_format, selected_topic = pop_next_topic(preferred_format=args.format)
-                print(f"\n[1/6] Auto-picked topic [{selected_format}]: {selected_topic}")
+                selected_format, selected_topic, topic_meta = pop_next_topic_with_meta(
+                    preferred_format=args.format,
+                    use_evaluator=use_eval,
+                )
+                v_score = topic_meta.get("virality_score")
+                score_tag = f" [score: {v_score}/100]" if v_score is not None else ""
+                print(f"\n[1/6] Auto-picked topic [{selected_format}]{score_tag}: {selected_topic}")
             elif args.topic:
                 selected_format = args.format or "village_moral_3d"
                 selected_topic = args.topic
             else:
                 selected_format, selected_topic = interactive_prompt()
 
-            print(f"      Generating Hindi script via Gemini ({selected_format})...")
+            print(f"      Generating Hindi script ({selected_format}, {args.scenes} scenes)...")
             script_data = generate_story_script(
                 topic=selected_topic,
                 format_key=selected_format,
                 num_scenes=args.scenes,
             )
 
+            if topic_meta.get("virality_score") is not None:
+                script_data["virality_score"] = topic_meta["virality_score"]
+                script_data["score_breakdown"] = topic_meta.get("score_breakdown", {})
+
+            if use_eval:
+                print("      Evaluating Scene 1 hook & selecting focused Hinglish hashtags...")
+                script_data = optimize_script_metadata_and_hashtags(
+                    script_data,
+                    recommended_hashtags=topic_meta.get("recommended_hashtags"),
+                    yt_benchmarks=topic_meta.get("yt_benchmarks"),
+                )
+
         script_out = run_dir / "script.json"
         script_out.write_text(json.dumps(script_data, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print(f"      Title: {script_data.get('title')}")
+    if script_data.get("virality_score") is not None:
+        print(f"      Virality score: {script_data.get('virality_score')}/100 | Hook score: {script_data.get('hook_score', 'N/A')}/100")
     print(f"      Script path: {script_out}")
 
     # Step 2: Multi-Voice Hindi Audio & Devanagari Subtitles
@@ -180,6 +204,9 @@ def main():
             title=script_data.get("title", ""),
             r2_url=r2_url,
             youtube_url=yt_url,
+            virality_score=script_data.get("virality_score"),
+            hook_score=script_data.get("hook_score"),
+            hashtags=script_data.get("hashtags"),
         )
 
     print(f"\n========================================")
@@ -187,6 +214,8 @@ def main():
     print(f"  Video:   {final_mp4}")
     print(f"  Audio:   {full_audio_path}")
     print(f"  Script:  {script_out}")
+    if script_data.get("virality_score") is not None:
+        print(f"  Score:   {script_data.get('virality_score')}/100 (Hook: {script_data.get('hook_score', 'N/A')}/100)")
     if r2_url:
         print(f"  R2 URL:  {r2_url}")
     if yt_url:

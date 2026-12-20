@@ -24,6 +24,10 @@ def send_notifications(
         f"🎬 *{title}*",
         f"{desc}",
     ]
+    if script_data.get("virality_score") is not None:
+        lines.append(
+            f"Score: {script_data['virality_score']}/100 | Hook: {script_data.get('hook_score', 'N/A')}/100"
+        )
     if r2_url:
         lines.append(f"☁️ R2 Video: {r2_url}")
     if youtube_url:
