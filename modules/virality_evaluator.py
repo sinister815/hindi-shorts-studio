@@ -1,7 +1,8 @@
 """
 Virality Evaluator, Live Trend Hunter & Hashtag Optimizer for Hindi Shorts Studio.
 - Zero paid APIs required (uses India Google Trends RSS + optional free YouTube Data API v3 key).
-- Uses Gemini (v1beta) with Cloudflare Workers AI (Llama 3.3 70B) fallback.
+- Uses Gemini (v1beta) with model rotation and Cloudflare Workers AI (Llama 3.3 70B) fallback.
+- Injects real weekly channel learnings (channel_learnings.json) into topic scoring and hook checks.
 - Scores topics on a weighted 0-100 rubric computed in Python (hook, twist, comments, trend fit, novelty).
 - Rewrites weak Scene 1 hooks (< 80/100) in clean Devanagari and picks 5 focused Hinglish hashtags.
 """
@@ -12,6 +13,7 @@ import re
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import requests
 from google import genai
@@ -63,6 +65,13 @@ def _contains_devanagari(text: str) -> bool:
     return bool(re.search(r"[\u0900-\u097F]", text or ""))
 
 
+def _clamp_score(val) -> int:
+    try:
+        return int(round(max(0.0, min(100.0, float(val)))))
+    except (TypeError, ValueError):
+        return 50
+
+
 def _extract_json(raw_text: str):
     clean = re.sub(r"^```(?:json)?\s*", "", (raw_text or "").strip())
     clean = re.sub(r"\s*```$", "", clean)
@@ -76,7 +85,7 @@ def _extract_json(raw_text: str):
 
 
 def _call_llm_json(prompt: str, temperature: float = 0.5, max_tokens: int = 2000):
-    """Calls Gemini v1beta with model rotation, then falls back to Cloudflare Llama-3.3-70B."""
+    """Calls Gemini v1beta with model rotation, then falls back to Cloudflare Llama-3.3-70B / Qwen-2.5-72B."""
     api_key = os.getenv("GEMINI_API_KEY")
     last_err = None
 
@@ -106,28 +115,69 @@ def _call_llm_json(prompt: str, temperature: float = 0.5, max_tokens: int = 2000
     account_id = os.getenv("CF_ACCOUNT_ID")
     api_token = os.getenv("CF_API_TOKEN")
     if account_id and api_token:
-        url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+        cf_models = [
+            "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+            "@cf/qwen/qwen2.5-72b-instruct",
+        ]
         headers = {"Authorization": f"Bearer {api_token}", "Content-Type": "application/json"}
-        resp = requests.post(
-            url,
-            headers=headers,
-            json={
-                "messages": [
-                    {
-                        "role": "system",
-                        "content": "You are a data-driven YouTube Shorts strategist. Return ONLY valid JSON.",
+        for cf_model in cf_models:
+            try:
+                url = f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{cf_model}"
+                resp = requests.post(
+                    url,
+                    headers=headers,
+                    json={
+                        "messages": [
+                            {
+                                "role": "system",
+                                "content": "You are a data-driven YouTube Shorts strategist. Return ONLY valid JSON.",
+                            },
+                            {"role": "user", "content": prompt},
+                        ],
+                        "max_tokens": max_tokens,
+                        "temperature": temperature,
                     },
-                    {"role": "user", "content": prompt},
-                ],
-                "max_tokens": max_tokens,
-                "temperature": temperature,
-            },
-            timeout=90,
-        )
-        resp.raise_for_status()
-        return _extract_json(resp.json()["result"]["response"])
+                    timeout=90,
+                )
+                if not resp.ok:
+                    raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:250]}")
+                return _extract_json(resp.json()["result"]["response"])
+            except Exception as e:
+                last_err = e
 
     raise RuntimeError(f"No LLM available for virality evaluation: {last_err}")
+
+
+def load_channel_learnings_context(path: str = "channel_learnings.json") -> str:
+    """
+    Loads real weekly performance diagnostics from channel_learnings.json (if present)
+    and returns a concise prompt block for the topic evaluator, hook gate, and script writer.
+    """
+    p = Path(path)
+    if not p.exists():
+        return ""
+    try:
+        learnings = json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return ""
+
+    lines = []
+    lb = learnings.get("format_leaderboard") or []
+    if lb:
+        top_fmts = ", ".join(
+            f"{x['format']} (med {int(x['median_engaged_views'])} engaged)" for x in lb[:3]
+        )
+        lines.append(f"Best-performing formats on Kahani Duniya: {top_fmts}.")
+    if learnings.get("double_down_patterns"):
+        lines.append("DOUBLE DOWN ON: " + " | ".join(learnings["double_down_patterns"][:4]))
+    if learnings.get("avoid_patterns"):
+        lines.append("AVOID (caused worst Shorts to fail): " + " | ".join(learnings["avoid_patterns"][:4]))
+    if learnings.get("next_short_rules"):
+        lines.append("RULES FOR NEXT SHORT: " + " | ".join(learnings["next_short_rules"][:5]))
+    dur = learnings.get("recommended_duration_sec")
+    if isinstance(dur, list) and len(dur) == 2:
+        lines.append(f"TARGET SPOKEN DURATION: {dur[0]}-{dur[1]} seconds.")
+    return "\n".join(lines)
 
 
 def fetch_india_google_trends(limit: int = 10) -> list[dict]:
@@ -259,12 +309,7 @@ def fetch_youtube_short_benchmarks(format_key: str | None = None, days_back: int
 def compute_weighted_score(breakdown: dict) -> int:
     total = 0.0
     for key, weight in SCORE_WEIGHTS.items():
-        val = breakdown.get(key, 50)
-        try:
-            clamped = max(0.0, min(100.0, float(val)))
-        except (TypeError, ValueError):
-            clamped = 50.0
-        total += clamped * weight
+        total += _clamp_score(breakdown.get(key, 50)) * weight
     return int(round(total))
 
 
@@ -314,7 +359,7 @@ def discover_and_score_topics(
     trends: list[dict] | None = None,
     yt_benchmarks: dict | None = None,
 ) -> list[dict]:
-    """Generates candidate Hinglish topics grounded in live trends, scores them, and sorts desc."""
+    """Generates candidate Hinglish topics grounded in live trends & channel learnings, scores, and sorts desc."""
     allowed_formats = [preferred_format] if preferred_format in FORMATS else list(FORMATS.keys())
     trends = trends if trends is not None else fetch_india_google_trends(limit=10)
     yt_benchmarks = yt_benchmarks if yt_benchmarks is not None else fetch_youtube_short_benchmarks(preferred_format)
@@ -325,6 +370,11 @@ def discover_and_score_topics(
         for v in yt_benchmarks.get("videos", [])[:6]
     ]
     live_hashtags = yt_benchmarks.get("trending_hashtags", [])[:10]
+    learnings_ctx = load_channel_learnings_context()
+    learnings_block = (
+        f"\nREAL CHANNEL PERFORMANCE LEARNINGS (prioritize winners, avoid past failures):\n{learnings_ctx}\n"
+        if learnings_ctx else ""
+    )
 
     prompt = f"""
 You are a viral Indian YouTube Shorts growth strategist for an adult/family Hindi storytelling channel (audience 18-45).
@@ -338,7 +388,7 @@ HIGH-VELOCITY HINDI SHORTS RIGHT NOW (study patterns, tension & framing—do NOT
 
 ALREADY USED TOPICS (do NOT repeat or closely paraphrase):
 {json.dumps(existing_topics[-50:], ensure_ascii=False)}
-
+{learnings_block}
 For EACH candidate, score it strictly and honestly from 0 to 100 (most average ideas score 55-72; only strong scroll-stopping premises score 80+):
 - hook_strength: Will the first 2 seconds stop swiping (targeting 70%+ Viewed vs Swiped Away)?
 - emotional_twist_payoff: Strong karma/betrayal/goosebump/laugh payoff to sustain completion rate?
@@ -377,6 +427,8 @@ Return ONLY a valid JSON array:
     seen = {t.lower().strip() for t in existing_topics}
     scored = []
     for item in raw_items:
+        if not isinstance(item, dict):
+            continue
         fmt = item.get("format", preferred_format or "village_moral_3d")
         topic = str(item.get("topic") or "").strip()
         if fmt not in FORMATS or not topic or _contains_devanagari(topic) or topic.lower() in seen:
@@ -388,7 +440,7 @@ Return ONLY a valid JSON array:
             "format": fmt,
             "topic": topic,
             "virality_score": score,
-            "score_breakdown": {k: int(round(float(breakdown.get(k, 50)))) for k in SCORE_WEIGHTS},
+            "score_breakdown": {k: _clamp_score(breakdown.get(k, 50)) for k in SCORE_WEIGHTS},
             "suggested_hook": str(item.get("suggested_hook") or "").strip(),
             "recommended_hashtags": clean_hashtags(item.get("recommended_hashtags") or [], fmt, max_count=5),
             "reason": str(item.get("reason") or "").strip(),
@@ -413,6 +465,11 @@ def evaluate_pending_topics(
     yt_benchmarks = yt_benchmarks if yt_benchmarks is not None else fetch_youtube_short_benchmarks(None)
     trend_terms = [f"{t['term']} ({t['approx_traffic']})" for t in trends[:10]]
     live_hashtags = yt_benchmarks.get("trending_hashtags", [])[:10]
+    learnings_ctx = load_channel_learnings_context()
+    learnings_block = (
+        f"\nREAL CHANNEL PERFORMANCE LEARNINGS:\n{learnings_ctx}\n"
+        if learnings_ctx else ""
+    )
 
     compact = [{"index": i, "format": it["format"], "topic": it["topic"]} for i, it in enumerate(unscored)]
     prompt = f"""
@@ -426,7 +483,7 @@ LIVE INDIA TRENDS (context only):
 
 RECENTLY COMPLETED TOPICS (penalize novelty if repetitive):
 {json.dumps(completed_topics[-30:], ensure_ascii=False)}
-
+{learnings_block}
 Return ONLY a valid JSON array matching each "index":
 [
   {{
@@ -446,16 +503,24 @@ Return ONLY a valid JSON array matching each "index":
 """
     try:
         results = _call_llm_json(prompt, temperature=0.35, max_tokens=1800)
-        by_idx = {int(r["index"]): r for r in results if isinstance(r, dict) and "index" in r}
-        for i, item in enumerate(unscored):
-            ev = by_idx.get(i)
-            if not ev:
-                continue
-            breakdown = ev.get("scores") or {}
-            item["virality_score"] = compute_weighted_score(breakdown)
-            item["score_breakdown"] = {k: int(round(float(breakdown.get(k, 50)))) for k in SCORE_WEIGHTS}
-            item["recommended_hashtags"] = clean_hashtags(ev.get("recommended_hashtags") or [], item["format"], max_count=5)
-            item["reason"] = str(ev.get("reason") or "").strip()
+        if isinstance(results, list):
+            by_idx = {}
+            for r in results:
+                if isinstance(r, dict) and "index" in r:
+                    try:
+                        by_idx[int(r["index"])] = r
+                    except (TypeError, ValueError):
+                        continue
+
+            for i, item in enumerate(unscored):
+                ev = by_idx.get(i)
+                if not ev:
+                    continue
+                breakdown = ev.get("scores") or {}
+                item["virality_score"] = compute_weighted_score(breakdown)
+                item["score_breakdown"] = {k: _clamp_score(breakdown.get(k, 50)) for k in SCORE_WEIGHTS}
+                item["recommended_hashtags"] = clean_hashtags(ev.get("recommended_hashtags") or [], item["format"], max_count=5)
+                item["reason"] = str(ev.get("reason") or "").strip()
     except Exception as e:
         print(f"  [EVAL] Pending topic scoring warning: {e}")
 
@@ -479,6 +544,11 @@ def optimize_script_metadata_and_hashtags(
     scene1_text = scenes[0].get("hindi_text", "") if scenes else ""
     yt_benchmarks = yt_benchmarks or {}
     live_hashtags = yt_benchmarks.get("trending_hashtags", [])[:10]
+    learnings_ctx = load_channel_learnings_context()
+    learnings_block = (
+        f"\nREAL CHANNEL PERFORMANCE LEARNINGS (apply when grading/rewriting Scene 1 hook):\n{learnings_ctx}\n"
+        if learnings_ctx else ""
+    )
 
     prompt = f"""
 You are a YouTube Shorts retention & metadata optimizer for an Indian Hindi storytelling channel.
@@ -489,10 +559,10 @@ FORMAT: {format_key}
 SCENE 1 HOOK (Devanagari): {scene1_text}
 LIVE WINNING HASHTAGS (use only if directly relevant to this exact story): {json.dumps(live_hashtags)}
 PRE-SUGGESTED HASHTAGS: {json.dumps(recommended_hashtags or [])}
-
+{learnings_block}
 Tasks:
 1. Score Scene 1 hook from 0 to 100 for stopping a viewer from swiping in the first 1.5 seconds (immediate curiosity, conflict, or high stakes with zero fluff intro).
-2. If hook_score < 80, write "improved_hook_hindi" in clean spoken Devanagari (8 to 13 words max, gripping Cold Open). Otherwise return "".
+2. If hook_score < 80, write "improved_hook_hindi" in clean spoken Devanagari (8 to 12 words max, gripping Cold Open). Otherwise return "".
 3. Select 4 hyper-relevant ASCII Hinglish hashtags (NO #viral, #trending, #fyp, #shorts, NO underscores, NO spaces):
    - 1 broad category tag (e.g. #hindikahaniya)
    - 1 sub-niche/format tag (e.g. #moralstory, #familydrama, #horrorstory, #mythology, #desicomedy)
@@ -509,7 +579,7 @@ Return ONLY valid JSON:
 """
     try:
         res = _call_llm_json(prompt, temperature=0.35, max_tokens=700)
-        hook_score = int(round(float(res.get("hook_score", 70))))
+        hook_score = _clamp_score(res.get("hook_score", 70))
         improved = str(res.get("improved_hook_hindi") or "").strip()
 
         if scenes and hook_score < 80 and improved and _contains_devanagari(improved):
@@ -530,9 +600,14 @@ Return ONLY valid JSON:
         hashtag_line = " ".join(final_hashtags)
         script_data["description"] = f"{clean_desc_body}\n\n{hashtag_line}".strip() if clean_desc_body else hashtag_line
 
-        existing_tags = [str(t).strip() for t in (script_data.get("tags") or []) if str(t).strip()]
-        extra_tags = [str(t).strip().lstrip("#") for t in (res.get("search_tags") or []) if str(t).strip()]
-        script_data["tags"] = list(dict.fromkeys(existing_tags + extra_tags))[:20]
+        dedup_tags = []
+        seen_tags = set()
+        for raw in list(script_data.get("tags") or []) + list(res.get("search_tags") or []):
+            t = str(raw or "").strip().lstrip("#")
+            if t and t.lower() not in seen_tags:
+                seen_tags.add(t.lower())
+                dedup_tags.append(t)
+        script_data["tags"] = dedup_tags[:20]
 
         print(f"  [EVAL] Final hashtags ({len(final_hashtags)}): {hashtag_line}")
     except Exception as e:
