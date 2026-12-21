@@ -1,24 +1,84 @@
 {
   "pending": [
     {
-      "format": "village_moral_3d",
-      "topic": "Andhe bhikari ki ek aisi dua jisne gaon ke sabse amir aadmi ko pal bhar mein kangaal kar diya"
-    },
-    {
       "format": "family_drama_2d",
-      "topic": "Saas aur bahu ki roz ki ladai ke beech achanak aaye ek purane khat ka emotional bomb"
-    },
-    {
-      "format": "desi_horror_3d",
-      "topic": "Purane purane haveli ke basement mein chhipa wo aaina jo sach mein aane wala kal dikhata hai"
+      "topic": "Saas aur bahu ki roz ki ladai ke beech achanak aaye ek purane khat ka emotional bomb",
+      "virality_score": 76,
+      "score_breakdown": {
+        "hook_strength": 78,
+        "emotional_twist_payoff": 82,
+        "comment_debate_potential": 75,
+        "trend_and_format_fit": 70,
+        "novelty_vs_history": 68
+      },
+      "recommended_hashtags": [
+        "#saasbahu",
+        "#emotionalstory",
+        "#familydrama",
+        "#kahaniya",
+        "#shorts"
+      ],
+      "reason": "Strong emotional trigger involving domestic conflict, though it slightly overlaps with the recent 'Kitchen mein chai' topic."
     },
     {
       "format": "mythology_epic",
-      "topic": "Jab Lord Shiva ne ek bhakt ki pariksha lene ke liye khud sadhu ka roop dharan kiya tha"
+      "topic": "Jab Lord Shiva ne ek bhakt ki pariksha lene ke liye khud sadhu ka roop dharan kiya tha",
+      "virality_score": 68,
+      "score_breakdown": {
+        "hook_strength": 68,
+        "emotional_twist_payoff": 60,
+        "comment_debate_potential": 85,
+        "trend_and_format_fit": 75,
+        "novelty_vs_history": 45
+      },
+      "recommended_hashtags": [
+        "#mahadev",
+        "#mythology",
+        "#shiva",
+        "#bhakti",
+        "#shorts"
+      ],
+      "reason": "Mythology has high debate potential, but this specific 'test of faith' story is very common; needs a more obscure Mahabharat angle to hit the 135-view peak."
     },
     {
-      "format": "desi_comedy_2d",
-      "topic": "Indian shaadi ke sangeet function mein jab uncle ji ka dance step viral ho gaya"
+      "format": "desi_horror_3d",
+      "topic": "Purane purane haveli ke basement mein chhipa wo aaina jo sach mein aane wala kal dikhata hai",
+      "virality_score": 64,
+      "score_breakdown": {
+        "hook_strength": 72,
+        "emotional_twist_payoff": 65,
+        "comment_debate_potential": 55,
+        "trend_and_format_fit": 60,
+        "novelty_vs_history": 62
+      },
+      "recommended_hashtags": [
+        "#bhoot",
+        "#horrorstory",
+        "#jaaduiaaina",
+        "#mystery",
+        "#shorts"
+      ],
+      "reason": "Desi horror performs moderately, but the 'future-seeing mirror' is a bit cliché compared to the 'bargad ka ped' or 'delivery boy' hits."
+    },
+    {
+      "format": "village_moral_3d",
+      "topic": "Andhe bhikari ki ek aisi dua jisne gaon ke sabse amir aadmi ko pal bhar mein kangaal kar diya",
+      "virality_score": 39,
+      "score_breakdown": {
+        "hook_strength": 45,
+        "emotional_twist_payoff": 50,
+        "comment_debate_potential": 40,
+        "trend_and_format_fit": 15,
+        "novelty_vs_history": 30
+      },
+      "recommended_hashtags": [
+        "#hindikahaniya",
+        "#moralstory",
+        "#bhikari",
+        "#kahani",
+        "#shorts"
+      ],
+      "reason": "The village_moral_3d format is the channel's worst performer with a 0.5 median view rate; this topic is also too similar to the recently completed 'Garib kisan' story."
     }
   ],
   "completed": [
@@ -221,6 +281,23 @@
       "title": "दादाजी ने चलाया स्मार्ट टीवी पर YouTube! 💀 #shorts",
       "r2_url": null,
       "youtube_url": "https://youtube.com/shorts/PkpPZF-MOhA"
+    },
+    {
+      "completed_at": "2026-12-21T04:03:38.977186+00:00",
+      "format": "desi_comedy_2d",
+      "topic": "Indian shaadi ke sangeet function mein jab uncle ji ka dance step viral ho gaya",
+      "title": "Sangeet Mein Uncle Ji Ka Viral Dance Twist 🕺 #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/iphgGkWb6xc",
+      "virality_score": 90,
+      "hook_score": 65,
+      "hashtags": [
+        "#hindikahaniya",
+        "#desicomedy",
+        "#uncleji",
+        "#shaadidance",
+        "#shorts"
+      ]
     }
   ]
 }
