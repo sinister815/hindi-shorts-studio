@@ -2,27 +2,6 @@
   "pending": [
     {
       "format": "desi_comedy_2d",
-      "topic": "Jab Indian dadaji ne pehli baar smart car mein voice command use kiya aur gaadi ne unhe ghar se bahar nikal diya",
-      "virality_score": 89,
-      "score_breakdown": {
-        "hook_strength": 91,
-        "emotional_twist_payoff": 88,
-        "comment_debate_potential": 85,
-        "trend_and_format_fit": 92,
-        "novelty_vs_history": 89
-      },
-      "suggested_hook": "Dadaji ne bol diya aisa command ki smart car khud bhaag gayi!",
-      "recommended_hashtags": [
-        "#hindikahaniya",
-        "#desicomedy",
-        "#funnyanimation",
-        "#dadajikesaath",
-        "#shorts"
-      ],
-      "reason": "Leverages the live trending car topic combined with high-performing 2D desi comedy format."
-    },
-    {
-      "format": "desi_comedy_2d",
       "topic": "Jab ghar ke sabse bade bete ne mummy ke samne English bolne ki koshish ki aur baat poori tarah bigad gayi",
       "virality_score": 89,
       "score_breakdown": {
@@ -460,6 +439,23 @@
         "#mythology",
         "#mahabharat",
         "#karna",
+        "#shorts"
+      ]
+    },
+    {
+      "completed_at": "2026-12-21T15:05:45.948296+00:00",
+      "format": "desi_comedy_2d",
+      "topic": "Jab Indian dadaji ne pehli baar smart car mein voice command use kiya aur gaadi ne unhe ghar se bahar nikal diya",
+      "title": "Dadaji vs Smart Car: Voice Command Gone Wrong! 🚗 #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/sEGlYeuJGN4",
+      "virality_score": 89,
+      "hook_score": 72,
+      "hashtags": [
+        "#hindikahaniya",
+        "#desicomedy",
+        "#smartcar",
+        "#dadajicomedy",
         "#shorts"
       ]
     }
