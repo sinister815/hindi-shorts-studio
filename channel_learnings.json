@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-20T18:45:29.576113+00:00",
+  "updated_at": "2026-12-21T10:35:35.690648+00:00",
   "window_days": 30,
   "data_source": "youtube_data_api_public_only",
-  "mature_shorts_analyzed": 19,
+  "mature_shorts_analyzed": 21,
   "medians": {
     "views": 5.0,
     "engaged_views": 5.0,
@@ -16,9 +16,9 @@
   "format_leaderboard": [
     {
       "format": "desi_comedy_2d",
-      "count": 3,
-      "median_views": 24.0,
-      "median_engaged_views": 24.0,
+      "count": 4,
+      "median_views": 17.5,
+      "median_engaged_views": 17.5,
       "median_avg_view_pct": 0.0,
       "median_engagement_rate_pct": 0.0
     },
@@ -48,9 +48,9 @@
     },
     {
       "format": "village_moral_3d",
-      "count": 4,
-      "median_views": 0.5,
-      "median_engaged_views": 0.5,
+      "count": 5,
+      "median_views": 1.0,
+      "median_engaged_views": 1.0,
       "median_avg_view_pct": 0.0,
       "median_engagement_rate_pct": 0.0
     }
@@ -62,7 +62,7 @@
       "format": "mythology_epic",
       "topic": "Mahabharat ka woh yoddha jise Krishna ne bhi pranam kiya",
       "title": "Mahabharat Ka Woh Yoddha Jise Krishna Ne Bhi Pranam Kiya #shorts",
-      "age_days": 7.9,
+      "age_days": 8.6,
       "duration_sec": 67,
       "virality_score": null,
       "hook_score": null,
@@ -86,7 +86,7 @@
       "format": "desi_comedy_2d",
       "topic": "Jab Indian mummy ne sabhi rishtedaron ke samne WhatsApp status par personal photo laga di",
       "title": "मम्मी का WhatsApp स्टेटस और इज्जत का फालूदा 💀 #shorts",
-      "age_days": 3.4,
+      "age_days": 4.1,
       "duration_sec": 43,
       "virality_score": null,
       "hook_score": null,
@@ -110,7 +110,7 @@
       "format": "desi_comedy_2d",
       "topic": "Jab Indian Papa ne pehli baar smartphone chalaya",
       "title": "Jab Indian Papa Ne Chalaya Pehla Smartphone #shorts",
-      "age_days": 7.0,
+      "age_days": 7.6,
       "duration_sec": 46,
       "virality_score": null,
       "hook_score": null,
@@ -134,7 +134,7 @@
       "format": "village_moral_3d",
       "topic": "Garib kisan ki imaandari aur sone ka thaila",
       "title": "गरीब किसान की ईमानदारी और सोने का थैला | Emotional Moral Story #shorts",
-      "age_days": 10.6,
+      "age_days": 11.2,
       "duration_sec": 81,
       "virality_score": null,
       "hook_score": null,
@@ -151,6 +151,30 @@
       "subscribers_gained": null,
       "subscribers_lost": null,
       "subs_per_1k_engaged": null
+    },
+    {
+      "video_id": "fYd36PDHq8A",
+      "youtube_url": "https://youtube.com/shorts/fYd36PDHq8A",
+      "format": "desi_horror_3d",
+      "topic": "Khet ke beech akele tube-well par nahaate samne dikhne wali parchhayi",
+      "title": "ट्यूबवेल की खौफनाक परछाईं 😱 #shorts",
+      "age_days": 3.1,
+      "duration_sec": 48,
+      "virality_score": null,
+      "hook_score": null,
+      "hashtags": [],
+      "views": 13,
+      "engaged_views": 13,
+      "engaged_ratio_pct": null,
+      "avg_view_pct": null,
+      "avg_view_sec": null,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "engagement_rate_pct": 0.0,
+      "subscribers_gained": null,
+      "subscribers_lost": null,
+      "subs_per_1k_engaged": null
     }
   ],
   "worst_shorts": [
@@ -160,7 +184,7 @@
       "format": "village_moral_3d",
       "topic": "Purane kuen se paani nikalne wale andhe buzurg ki ek ajeeb bhavishyavani",
       "title": "अंधे बाबा की रहस्यमयी भविष्यवाणी 👁️ #shorts",
-      "age_days": 3.2,
+      "age_days": 3.8,
       "duration_sec": 51,
       "virality_score": null,
       "hook_score": null,
@@ -196,7 +220,7 @@
       "format": "family_drama_2d",
       "topic": "Kitchen mein chai girne par saas aur nayi bahu ka emotional twist",
       "title": "चाय गिरी तो सासू माँ ने जो किया, दिल जीत लेगा! ☕️ #shorts",
-      "age_days": 4.6,
+      "age_days": 5.3,
       "duration_sec": 62,
       "virality_score": null,
       "hook_score": null,
@@ -232,7 +256,7 @@
       "format": "village_moral_3d",
       "topic": "Ekdum bhookhe fakir ko apni aakhiri roti dene wale bachche ka chamatkar",
       "title": "भूखे फ़कीर को दी आखरी रोटी! मिला चमत्कार 😭 #shorts",
-      "age_days": 6.6,
+      "age_days": 7.3,
       "duration_sec": null,
       "virality_score": null,
       "hook_score": null,
@@ -268,7 +292,7 @@
       "format": "desi_horror_3d",
       "topic": "Bandh purane hostel ke kamre 304 mein raat ko bajne wali paayal ki aawaz",
       "title": "हॉस्टल के कमरा नंबर 304 का खौफनाक राज 👣 #shorts",
-      "age_days": 4.4,
+      "age_days": 5.1,
       "duration_sec": 47,
       "virality_score": null,
       "hook_score": null,
@@ -297,29 +321,60 @@
         "Tighten topic stakes & test stronger cold-open first frame + Hinglish hook in Scene 1.",
         "Keep titles in crisp Roman Hinglish under 75 characters."
       ]
+    },
+    {
+      "video_id": "XHcfkm6QQWU",
+      "youtube_url": "https://youtube.com/shorts/XHcfkm6QQWU",
+      "format": "village_moral_3d",
+      "topic": "Gaon ke anpadh kumhar ki mitti ki murtion mein chupaa jaadui rahasya",
+      "title": "Kumhar ki Murti ka Jaduyi sach😱 #shorts",
+      "age_days": 5.8,
+      "duration_sec": 46,
+      "virality_score": null,
+      "hook_score": null,
+      "hashtags": [],
+      "views": 1,
+      "engaged_views": 1,
+      "engaged_ratio_pct": null,
+      "avg_view_pct": null,
+      "avg_view_sec": null,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "engagement_rate_pct": 0.0,
+      "subscribers_gained": null,
+      "subscribers_lost": null,
+      "subs_per_1k_engaged": null,
+      "diagnosis_codes": [
+        "SHORTS_FEED_STALL"
+      ],
+      "why_it_failed": [
+        "Distribution stalled early (1 views; tiny feed impressions)."
+      ],
+      "fix_for_next_short": [
+        "Tighten topic stakes & test stronger cold-open first frame + Hinglish hook in Scene 1."
+      ]
     }
   ],
   "double_down_patterns": [
-    "Focus on desi_comedy_2d format which leads with a median of 24 views",
-    "Utilize high-performing mythology_epic topic angles such as Mahabharat character spotlights (yielding 135 views)",
-    "Incorporate relatable domestic and cultural conflicts like Indian family interactions and WhatsApp statuses",
-    "Target durations in the 43 to 67 second range for storytelling narrative depth"
+    "Focus on high-performing formats like desi_comedy_2d (median views 17.5) and mythology_epic (top view count of 135)",
+    "Use relatable everyday Indian conflict topics such as Indian mummies, smartphones, and epic mythological figures",
+    "Keep runtime within the channel median and recommended window of 32 to 48 seconds for optimal pacing"
   ],
   "avoid_patterns": [
-    "Avoid using pure Devanagari script for titles as they correlate with zero views and feed stalls",
-    "Avoid village_moral_3d formats which show very low median views (0.5)",
-    "Prevent early distribution stalls by refining packaging and hook optimization before publishing",
-    "Avoid untargeted or overly slow moral pacing that leads to feed impressions stalling out completely"
+    "Avoid complete distribution stalls in the Shorts feed which lead to 0 to 1 view counts",
+    "Avoid older Devanagari script titles that reduce alignment with target Hinglish packaging",
+    "Avoid slow-paced village moral or family drama formats that underperform against comedy and epic storytelling"
   ],
   "next_short_rules": [
-    "Write titles and hooks entirely using Hinglish packaging instead of pure Devanagari script",
-    "Open comedy and drama shorts immediately with relatable everyday Indian household scenarios",
-    "Structure mythology content around legendary figures and lesser-known questions about Krishna or Mahabharat",
-    "Keep total video durations close to the channel median and proven length window",
-    "Ensure the first 3 seconds state an unignorable premise or emotional trigger to bypass feed stalls"
+    "Prioritize Hinglish titles and packaging over pure Devanagari script to boost initial feed pickup",
+    "Open with immediate relatable hooks centered around family comedy or mythological mysteries within the first 2 seconds",
+    "Target a duration between 32 and 48 seconds to maintain viewer retention across mobile feeds",
+    "Select high-traction formats like desi_comedy_2d or mythology_epic for upcoming script generation",
+    "Eliminate slow introductory fluff and jump straight into the core narrative conflict"
   ],
   "recommended_duration_sec": [
-    43,
-    67
+    32,
+    48
   ]
 }
