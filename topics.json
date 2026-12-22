@@ -1,27 +1,6 @@
 {
   "pending": [
     {
-      "format": "mythology_epic",
-      "topic": "Mahabharat ke yuddh mein jab Arjun ne nahi balki ek anjaan pakshi ne bachaya tha poora rath",
-      "virality_score": 89,
-      "score_breakdown": {
-        "hook_strength": 90,
-        "emotional_twist_payoff": 89,
-        "comment_debate_potential": 91,
-        "trend_and_format_fit": 88,
-        "novelty_vs_history": 85
-      },
-      "suggested_hook": "Mahabharat ke us rahasya ko kaun nahi jaanta jo ek chote se pakshi ne badla?",
-      "recommended_hashtags": [
-        "#hindikahaniya",
-        "#mythology",
-        "#mahabharat",
-        "#inspiration",
-        "#shorts"
-      ],
-      "reason": "Capitalizes on high-performing Mahabharat character spotlight angles and lesser-known mythological lore."
-    },
-    {
       "format": "desi_comedy_2d",
       "topic": "Indian shaadi mein jab padosi uncle ne free ka khana khate waqt live cricket match scorecard dekhne ki koshish ki",
       "virality_score": 88,
@@ -452,6 +431,23 @@
         "#desicomedy",
         "#indianmummy",
         "#englishpopat",
+        "#shorts"
+      ]
+    },
+    {
+      "completed_at": "2026-12-22T08:32:39.582641+00:00",
+      "format": "mythology_epic",
+      "topic": "Mahabharat ke yuddh mein jab Arjun ne nahi balki ek anjaan pakshi ne bachaya tha poora rath",
+      "title": "Mahabharat Mein Is Nanhi Jaan Ne Arjun Ko Hairan Kar Diya! 😱 #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/EDHOL38H58o",
+      "virality_score": 89,
+      "hook_score": 75,
+      "hashtags": [
+        "#hindikahaniya",
+        "#mythology",
+        "#mahabharat",
+        "#krishna",
         "#shorts"
       ]
     }
