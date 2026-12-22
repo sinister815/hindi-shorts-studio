@@ -1,27 +1,6 @@
 {
   "pending": [
     {
-      "format": "desi_comedy_2d",
-      "topic": "Jab ghar ke sabse bade bete ne mummy ke samne English bolne ki koshish ki aur baat poori tarah bigad gayi",
-      "virality_score": 89,
-      "score_breakdown": {
-        "hook_strength": 92,
-        "emotional_twist_payoff": 86,
-        "comment_debate_potential": 84,
-        "trend_and_format_fit": 93,
-        "novelty_vs_history": 87
-      },
-      "suggested_hook": "Mummy ke samne English bolte hi bete ki bolti band ho gayi!",
-      "recommended_hashtags": [
-        "#hindikahaniya",
-        "#desicomedy",
-        "#indianmummy",
-        "#funnyanimation",
-        "#shorts"
-      ],
-      "reason": "Top-performing desi_comedy_2d format utilizing everyday domestic misunderstanding."
-    },
-    {
       "format": "mythology_epic",
       "topic": "Mahabharat ke yuddh mein jab Arjun ne nahi balki ek anjaan pakshi ne bachaya tha poora rath",
       "virality_score": 89,
@@ -456,6 +435,23 @@
         "#desicomedy",
         "#smartcar",
         "#dadajicomedy",
+        "#shorts"
+      ]
+    },
+    {
+      "completed_at": "2026-12-22T04:05:48.009913+00:00",
+      "format": "desi_comedy_2d",
+      "topic": "Jab ghar ke sabse bade bete ne mummy ke samne English bolne ki koshish ki aur baat poori tarah bigad gayi",
+      "title": "Mummy vs English: Bade Bete Ka Popat Ho Gaya! 😂 #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/oGsytNP_rMQ",
+      "virality_score": 89,
+      "hook_score": 72,
+      "hashtags": [
+        "#hindikahaniya",
+        "#desicomedy",
+        "#indianmummy",
+        "#englishpopat",
         "#shorts"
       ]
     }
