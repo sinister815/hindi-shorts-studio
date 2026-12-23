@@ -1,27 +1,6 @@
 {
   "pending": [
     {
-      "format": "mythology_epic",
-      "topic": "Jab Lord Krishna ne Duryodhan ki sone ki thali thukrakar ek vidhura ke ghar ki sukhi roti khayi thi",
-      "virality_score": 88,
-      "score_breakdown": {
-        "hook_strength": 89,
-        "emotional_twist_payoff": 90,
-        "comment_debate_potential": 88,
-        "trend_and_format_fit": 87,
-        "novelty_vs_history": 84
-      },
-      "suggested_hook": "Krishna ne mehal ka khana chhodkar kyu khayi thi garib ki wo ek sukhi roti?",
-      "recommended_hashtags": [
-        "#hindikahaniya",
-        "#mythology",
-        "#krishna",
-        "#moralstory",
-        "#shorts"
-      ],
-      "reason": "Deeply emotional mythological storytelling angle with high completion rate potential."
-    },
-    {
       "format": "desi_comedy_2d",
       "topic": "Jab padosi uncle ne ghar ke bahar nayi electric car kharidi aur pehli hi din charging cable mein ulajh gaye",
       "virality_score": 87,
@@ -444,6 +423,23 @@
         "#desicomedy",
         "#indiamatch",
         "#shaadivideos",
+        "#shorts"
+      ]
+    },
+    {
+      "completed_at": "2026-12-23T04:00:35.244624+00:00",
+      "format": "mythology_epic",
+      "topic": "Jab Lord Krishna ne Duryodhan ki sone ki thali thukrakar ek vidhura ke ghar ki sukhi roti khayi thi",
+      "title": "Krishna Ne Kyun Thukraya Duryodhan Ka Bhoj? 😱 #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/tUYXmxNfPFQ",
+      "virality_score": 88,
+      "hook_score": 75,
+      "hashtags": [
+        "#hindikahaniya",
+        "#mythology",
+        "#duryodhan",
+        "#vidur",
         "#shorts"
       ]
     }
