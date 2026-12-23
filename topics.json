@@ -2,27 +2,6 @@
   "pending": [
     {
       "format": "family_drama_2d",
-      "topic": "Saas ne jab chupke se bahu ka phone check kiya aur samne aaya ek bada rahasya",
-      "virality_score": 86,
-      "score_breakdown": {
-        "hook_strength": 87,
-        "emotional_twist_payoff": 85,
-        "comment_debate_potential": 89,
-        "trend_and_format_fit": 86,
-        "novelty_vs_history": 81
-      },
-      "suggested_hook": "Saas ne jaise hi bahu ka phone khola, sach sunkar zameen khisak gayi!",
-      "recommended_hashtags": [
-        "#hindikahaniya",
-        "#emotionalstory",
-        "#familydrama",
-        "#hindimoralstory",
-        "#shorts"
-      ],
-      "reason": "Classic family dynamic conflict with high comment debate potential over household privacy."
-    },
-    {
-      "format": "family_drama_2d",
       "topic": "Saas aur bahu ki roz ki ladai ke beech achanak aaye ek purane khat ka emotional bomb",
       "virality_score": 76,
       "score_breakdown": {
@@ -436,6 +415,23 @@
         "#desicomedy",
         "#sharmaji",
         "#evproblems",
+        "#shorts"
+      ]
+    },
+    {
+      "completed_at": "2026-12-23T15:02:07.069858+00:00",
+      "format": "family_drama_2d",
+      "topic": "Saas ne jab chupke se bahu ka phone check kiya aur samne aaya ek bada rahasya",
+      "title": "Saas Ne Chupke Se Bahu Ka Phone Dekha Aur Ud Gaye Hosh 😱 #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/WzvTpLayVaQ",
+      "virality_score": 86,
+      "hook_score": 75,
+      "hashtags": [
+        "#hindikahaniya",
+        "#familydrama",
+        "#saasbahusecret",
+        "#mobilestory",
         "#shorts"
       ]
     }
