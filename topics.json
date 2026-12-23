@@ -1,27 +1,6 @@
 {
   "pending": [
     {
-      "format": "desi_comedy_2d",
-      "topic": "Jab padosi uncle ne ghar ke bahar nayi electric car kharidi aur pehli hi din charging cable mein ulajh gaye",
-      "virality_score": 87,
-      "score_breakdown": {
-        "hook_strength": 90,
-        "emotional_twist_payoff": 84,
-        "comment_debate_potential": 83,
-        "trend_and_format_fit": 91,
-        "novelty_vs_history": 88
-      },
-      "suggested_hook": "Nayi electric car chalane chale the uncle, par charger ne hi fasa liya!",
-      "recommended_hashtags": [
-        "#hindikahaniya",
-        "#desicomedy",
-        "#funnyanimation",
-        "#padosi",
-        "#shorts"
-      ],
-      "reason": "Blends trending car interest with top-tier funny padosi animation trope."
-    },
-    {
       "format": "family_drama_2d",
       "topic": "Saas ne jab chupke se bahu ka phone check kiya aur samne aaya ek bada rahasya",
       "virality_score": 86,
@@ -440,6 +419,23 @@
         "#mythology",
         "#duryodhan",
         "#vidur",
+        "#shorts"
+      ]
+    },
+    {
+      "completed_at": "2026-12-23T08:34:01.840673+00:00",
+      "format": "desi_comedy_2d",
+      "topic": "Jab padosi uncle ne ghar ke bahar nayi electric car kharidi aur pehli hi din charging cable mein ulajh gaye",
+      "title": "Sharma Ji Ki Nayi EV Ka Siyapa! 🚗⚡ #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/Th5SlVAeU4g",
+      "virality_score": 87,
+      "hook_score": 68,
+      "hashtags": [
+        "#hindikahaniya",
+        "#desicomedy",
+        "#sharmaji",
+        "#evproblems",
         "#shorts"
       ]
     }
