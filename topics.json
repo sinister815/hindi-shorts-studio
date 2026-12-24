@@ -2,27 +2,6 @@
   "pending": [
     {
       "format": "desi_comedy_2d",
-      "topic": "Jab Indian shaadi mein phupaji ko time par rasgulla nahi mila",
-      "virality_score": 87,
-      "score_breakdown": {
-        "hook_strength": 90,
-        "emotional_twist_payoff": 81,
-        "comment_debate_potential": 87,
-        "trend_and_format_fit": 92,
-        "novelty_vs_history": 88
-      },
-      "suggested_hook": "Rasgulle ke chakkar mein poori shaadi mein hungama ho gaya!",
-      "recommended_hashtags": [
-        "#hindikahani",
-        "#desicomedy",
-        "#shaadi",
-        "#comedy",
-        "#shorts"
-      ],
-      "reason": "Extremely relatable desi wedding comedy situation that guarantees viral comment sections."
-    },
-    {
-      "format": "desi_comedy_2d",
       "topic": "Jab Indian mummy ne pehli baar AI chatbot par rishtey wale swal puch liye",
       "virality_score": 86,
       "score_breakdown": {
@@ -596,6 +575,23 @@
         "#mythology",
         "#mahabharat",
         "#karnasurya",
+        "#shorts"
+      ]
+    },
+    {
+      "completed_at": "2026-12-24T08:34:13.026757+00:00",
+      "format": "desi_comedy_2d",
+      "topic": "Jab Indian shaadi mein phupaji ko time par rasgulla nahi mila",
+      "title": "Shaadi Mein Phupaji Ka Rasgulla Drama 😱 #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/H6Im4xafuwE",
+      "virality_score": 87,
+      "hook_score": 85,
+      "hashtags": [
+        "#hindikahaniya",
+        "#desicomedy",
+        "#phupaji",
+        "#indianwedding",
         "#shorts"
       ]
     }
