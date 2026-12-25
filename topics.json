@@ -1,27 +1,6 @@
 {
   "pending": [
     {
-      "format": "desi_comedy_2d",
-      "topic": "Jab Indian mummy ne pehli baar AI chatbot par rishtey wale swal puch liye",
-      "virality_score": 86,
-      "score_breakdown": {
-        "hook_strength": 88,
-        "emotional_twist_payoff": 82,
-        "comment_debate_potential": 85,
-        "trend_and_format_fit": 90,
-        "novelty_vs_history": 89
-      },
-      "suggested_hook": "Mummy ne AI se aisa sawal pucha ki computer hang ho gaya!",
-      "recommended_hashtags": [
-        "#hindikahani",
-        "#indianmummy",
-        "#desicomedy",
-        "#funnystory",
-        "#shorts"
-      ],
-      "reason": "Leverages high-performing desi comedy format with immediate relatable mummy tech humor."
-    },
-    {
       "format": "mythology_epic",
       "topic": "Krishna ne jab Yudhisthir ko bataya ki sabse bada paap kya hota hai",
       "virality_score": 86,
@@ -592,6 +571,23 @@
         "#desicomedy",
         "#phupaji",
         "#indianwedding",
+        "#shorts"
+      ]
+    },
+    {
+      "completed_at": "2026-12-25T02:33:43.047870+00:00",
+      "format": "desi_comedy_2d",
+      "topic": "Jab Indian mummy ne pehli baar AI chatbot par rishtey wale swal puch liye",
+      "title": "Jab Indian Mummy Ne AI Se Shaadi Ka Rishta Maanga 🤖 #shorts",
+      "r2_url": null,
+      "youtube_url": "https://youtube.com/shorts/66GFwOWmr7w",
+      "virality_score": 86,
+      "hook_score": 68,
+      "hashtags": [
+        "#hindikahani",
+        "#desicomedy",
+        "#indianmummy",
+        "#chatgpt",
         "#shorts"
       ]
     }
